@@ -1,0 +1,3167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KalenderGaji - Kalender Lembur & Kalkulator Gaji</title>
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KalenderGaji" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-subtle: rgba(226, 232, 240, 0.7);
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-light: #e0f2fe;
+      --primary-soft: rgba(2, 132, 199, 0.08);
+      --hero-bg: linear-gradient(145deg, #0f172a 0%, #1e3a8a 52%, #0369a1 100%);
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #fecdd3;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+      --shadow-hero: 0 16px 32px -8px rgba(15, 23, 42, 0.28);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    body.dark {
+      --bg: #080c14;
+      --surface: #111827;
+      --surface-2: #182132;
+      --surface-3: #1f2a40;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-subtle: rgba(30, 41, 59, 0.85);
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --primary-light: rgba(56, 189, 248, 0.14);
+      --primary-soft: rgba(56, 189, 248, 0.08);
+      --hero-bg: linear-gradient(145deg, #090e1a 0%, #172554 55%, #0c4a6e 100%);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --success-border: rgba(52, 211, 153, 0.25);
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.12);
+      --danger-border: rgba(251, 113, 133, 0.25);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --warning-border: rgba(251, 191, 36, 0.25);
+      --purple: #a78bfa;
+      --purple-bg: rgba(139, 92, 246, 0.14);
+      --purple-border: rgba(167, 139, 250, 0.25);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --shadow-hero: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      line-height: 1.4;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      padding: 12px 12px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .month-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      box-shadow: var(--shadow-sm);
+      flex: 1;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .nav-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .nav-btn:hover { background: var(--surface-3); }
+    .nav-btn:active { transform: scale(0.93); }
+
+    .month-info {
+      text-align: center;
+      padding: 0 6px;
+      min-width: 0;
+    }
+
+    .month-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .month-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .today-jump {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      letter-spacing: 0.01em;
+    }
+
+    .today-jump.visible { display: inline-block; }
+
+    .period-sub {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .icon-btn:active { transform: scale(0.93); }
+
+    /* Modern Fintech Hero Card */
+    .hero-card {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -45px;
+      right: -35px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      bottom: -55px;
+      left: -25px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.71rem;
+      padding-bottom: 10px;
+      margin-bottom: 11px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-user-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .user-avatar-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-user-name {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .weekly-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.63rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: #e0f2fe;
+    }
+
+    .weekly-pill.over-cap {
+      background: #ffe4e6;
+      border-color: #fda4af;
+      color: #9f1239;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      font-size: 0.7rem;
+      color: rgba(224, 242, 254, 0.85);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .hero-thp {
+      font-size: 1.56rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .btn-slip-hero {
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .btn-slip-hero:hover { background: #f8fafc; }
+    .btn-slip-hero:active { transform: scale(0.95); }
+
+    .rate-sub {
+      font-size: 0.64rem;
+      color: rgba(224, 242, 254, 0.88);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 9px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stat-k {
+      font-size: 0.62rem;
+      color: rgba(224, 242, 254, 0.82);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-v {
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Segmented Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28);
+    }
+
+    body.dark .tab-btn.active {
+      color: #082f49;
+    }
+
+    /* Views */
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+      animation: fadePanel 0.18s ease-out;
+    }
+
+    .view-panel.active { display: flex; }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 13px;
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Calendar Toolbar */
+    .cal-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 8px;
+    }
+
+    .cal-hint {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .btn-batch-toggle {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .btn-batch-toggle.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    body.dark .btn-batch-toggle.active {
+      color: #082f49;
+    }
+
+    /* 7-Column Calendar Grid */
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .weekdays div:nth-child(6),
+    .weekdays div:nth-child(7) {
+      color: var(--danger);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      width: 100%;
+    }
+
+    .day-cell {
+      min-width: 0;
+      height: 52px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 5px 3px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .day-cell:hover:not(.empty-cell) {
+      border-color: var(--primary);
+    }
+
+    .day-cell:active { transform: scale(0.94); }
+
+    .day-cell.empty-cell {
+      background: transparent;
+      border-color: transparent;
+      pointer-events: none;
+    }
+
+    .day-cell.has-ot {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .day-cell.is-holiday.has-ot {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+    }
+
+    .day-cell.att-unpaid {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .day-cell.att-leave {
+      background: var(--purple-bg);
+      border-color: var(--purple);
+    }
+
+    .day-cell.batch-selected {
+      box-shadow: inset 0 0 0 2px var(--primary), 0 2px 8px rgba(2, 132, 199, 0.22);
+      background: var(--primary-light);
+    }
+
+    .day-cell.today {
+      box-shadow: inset 0 0 0 1.8px var(--primary);
+    }
+
+    .day-cell.today .day-num {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 3px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .day-cell.is-holiday .day-num {
+      color: var(--danger);
+    }
+
+    .h-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--danger);
+      flex-shrink: 0;
+    }
+
+    .h-dot.info-only {
+      background: var(--success);
+    }
+
+    .ot-pill {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.54rem;
+      font-weight: 800;
+      border-radius: 5px;
+      padding: 2px 2px;
+      text-align: center;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 100%;
+      letter-spacing: -0.02em;
+    }
+
+    body.dark .ot-pill {
+      color: #082f49;
+    }
+
+    .day-cell.is-holiday .ot-pill {
+      background: var(--warning);
+      color: #ffffff;
+    }
+
+    body.dark .day-cell.is-holiday .ot-pill {
+      color: #451a03;
+    }
+
+    .att-pill {
+      font-size: 0.52rem;
+      font-weight: 800;
+      border-radius: 5px;
+      padding: 2px 1px;
+      text-align: center;
+      line-height: 1.1;
+      color: #fff;
+      width: 100%;
+    }
+
+    .att-pill.unpaid { background: var(--danger); }
+    .att-pill.leave { background: var(--purple); }
+
+    /* Floating Batch Action Bar */
+    .batch-bar {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .batch-bar.open { display: flex; }
+
+    .batch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .batch-btns {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .b-act {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 7px 2px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .b-act:active { transform: scale(0.95); }
+
+    .b-act.del {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Holiday Info Strip */
+    .holiday-strip {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.69rem;
+    }
+
+    .holiday-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-weight: 600;
+    }
+
+    .holiday-chip.info {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .holiday-tag-pill {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.55);
+      flex-shrink: 0;
+    }
+
+    body.dark .holiday-tag-pill {
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .cal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    .legend-group {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .leg {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+    }
+
+    .dot-sq {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+    }
+
+    .pp-badge {
+      background: var(--surface-3);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.62rem;
+    }
+
+    /* Slip & Rincian Tab */
+    .card-header-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slip-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      gap: 10px;
+    }
+
+    .slip-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .slip-row:first-child { padding-top: 0; }
+
+    .slip-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .slip-sub {
+      display: block;
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .slip-val {
+      font-weight: 800;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+
+    /* Trend Mini Chart */
+    .trend-wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 104px;
+      padding-top: 14px;
+    }
+
+    .trend-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .trend-val {
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .trend-col.active .trend-val {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .trend-bar-bg {
+      width: 100%;
+      max-width: 42px;
+      height: 56px;
+      background: var(--surface-3);
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .trend-bar-ot {
+      background: #38bdf8;
+      width: 100%;
+      border-radius: 5px 5px 0 0;
+      transition: height 0.3s ease;
+    }
+
+    .trend-bar-base {
+      background: #0284c7;
+      width: 100%;
+      border-radius: 0 0 6px 6px;
+      transition: height 0.3s ease;
+    }
+
+    .trend-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .trend-col.active .trend-lbl {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+
+    .section-lbl {
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .log-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-mini.primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    body.dark .btn-mini.primary {
+      color: #082f49;
+    }
+
+    .log-scroll {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 11px;
+      border-radius: 12px;
+      font-size: 0.77rem;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .log-item:hover {
+      border-color: var(--primary);
+    }
+
+    .tag {
+      font-size: 0.61rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 800;
+      margin-left: 5px;
+    }
+
+    .tag-w { background: var(--primary-light); color: var(--primary); }
+    .tag-h { background: var(--warning-bg); color: var(--warning); }
+    .tag-a { background: var(--danger-bg); color: var(--danger); }
+
+    /* Modals & Bottom Sheets */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 20, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .backdrop.center {
+      align-items: center;
+      padding: 16px;
+    }
+
+    .backdrop.open { display: flex; }
+
+    .sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 480px;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 10px 18px 26px;
+      animation: up 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 92dvh;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .sheet-grabber {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 0 auto 12px;
+    }
+
+    .onboarding-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 430px;
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      max-height: 92dvh;
+      overflow-y: auto;
+      animation: up 0.2s ease-out;
+      border: 1px solid var(--border);
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .welcome-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .welcome-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .receipt-modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 92dvh;
+      border: 1px solid var(--border);
+    }
+
+    .theme-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .r-theme-btn {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text-secondary);
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .r-theme-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .receipt-preview-wrap {
+      overflow-y: auto;
+      background: var(--surface-3);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .receipt-preview-wrap img {
+      width: 100%;
+      max-width: 330px;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      display: block;
+    }
+
+    @keyframes up {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .sheet-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .banner {
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .banner.w { background: var(--primary-light); color: var(--primary); }
+    .banner.h { background: var(--warning-bg); color: var(--warning); }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .sc-btn {
+      padding: 9px 4px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .sc-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .field { margin-bottom: 10px; }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .field label, .field-row-2 label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .preview-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: var(--primary-soft);
+      border: 1.5px dashed var(--primary);
+      margin-bottom: 13px;
+      font-size: 0.77rem;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 9px;
+    }
+
+    .btn-grid-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .btn {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-full { width: 100%; }
+    .btn-del { background: var(--danger-bg); color: var(--danger); }
+    .btn-sec { background: var(--primary-light); color: var(--primary); }
+    .btn-ok { background: var(--primary); color: #fff; }
+
+    body.dark .btn-ok {
+      color: #082f49;
+    }
+
+    .backup-box {
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .switch-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 25px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    body.dark .slider { background: #334155; }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 19px;
+      height: 19px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    input:checked + .slider { background: var(--primary); }
+    input:checked + .slider:before { transform: translateX(19px); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 250;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="month-switcher">
+        <button class="nav-btn" id="btnPrevMonth" aria-label="Bulan Sebelumnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="month-info">
+          <div class="month-title-row">
+            <span class="month-title" id="currentMonthLabel">Desember 2026</span>
+            <button class="today-jump" id="btnTodayJump" title="Kembali ke bulan ini">Hari Ini</button>
+          </div>
+          <div class="period-sub" id="periodRangeText">1 Des – 31 Des 2026</div>
+        </div>
+        <button class="nav-btn" id="btnNextMonth" aria-label="Bulan Berikutnya">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="action-group">
+        <button class="icon-btn" id="btnTheme" title="Ganti Tema Terang/Gelap" aria-label="Ganti Tema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Pengaturan Profil & Gaji" aria-label="Pengaturan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Summary Card -->
+    <div class="hero-card">
+      <div class="hero-user-bar">
+        <div class="hero-user-wrap">
+          <span class="user-avatar-dot">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <span class="hero-user-name" id="heroProfileName">Karyawan</span>
+        </div>
+        <span class="weekly-pill" id="weeklyCapPill">Maks Minggu: 0j / 18j</span>
+      </div>
+
+      <div class="hero-top">
+        <div>
+          <div class="hero-label">Estimasi Gaji Bersih (Take-Home Pay)</div>
+          <div class="hero-thp" id="valNetSalary">Rp 0</div>
+        </div>
+        <div class="hero-right">
+          <button class="btn-slip-hero" id="btnGenerateSlipHero">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Buat Slip
+          </button>
+          <div class="rate-sub" id="subWorkDays">Rp 0/j • 0 hr</div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-k" id="heroBaseLabel">Gaji + Tunj.</span>
+          <span class="stat-v" id="heroBase">Rp 0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-k" id="heroOtLabel">Lembur (0j)</span>
+          <span class="stat-v" id="heroOt">+Rp 0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-k" id="heroDeductLabel">Potongan</span>
+          <span class="stat-v" id="heroBpjs">-Rp 0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segmented Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="calendarView">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Kalender Lembur
+      </button>
+      <button class="tab-btn" data-tab="slipView">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Slip & Tren (<span id="tabOtCount">0</span>)
+      </button>
+    </div>
+
+    <!-- TAB 1: KALENDER -->
+    <div class="view-panel active" id="calendarView">
+      <div class="card">
+        <div class="cal-toolbar">
+          <span class="cal-hint" id="calModeHint">Ketuk tanggal untuk input lembur/izin</span>
+          <button type="button" class="btn-batch-toggle" id="btnToggleBatch">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Pilih Banyak
+          </button>
+        </div>
+
+        <div class="weekdays">
+          <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
+
+        <!-- Batch Action Bar -->
+        <div class="batch-bar" id="batchActionBar">
+          <div class="batch-top">
+            <span id="batchCountText">0 tanggal dipilih</span>
+            <button type="button" id="btnClearBatchSelection" style="background:none;border:none;color:var(--danger);font-family:inherit;font-weight:800;font-size:0.72rem;cursor:pointer;">Batal</button>
+          </div>
+          <div class="batch-btns">
+            <button type="button" class="b-act" data-batch-hrs="1">+1j</button>
+            <button type="button" class="b-act" data-batch-hrs="1.5">+1.5j</button>
+            <button type="button" class="b-act" data-batch-hrs="2">+2j</button>
+            <button type="button" class="b-act" data-batch-hrs="8">+8j</button>
+            <button type="button" class="b-act del" data-batch-hrs="0">Hapus</button>
+          </div>
+        </div>
+
+        <!-- Daftar Tanggal Merah & Hari Penting Bulan Aktif -->
+        <div class="holiday-strip" id="monthHolidayList"></div>
+
+        <div class="cal-footer">
+          <div class="legend-group">
+            <span class="leg"><span class="dot-sq" style="background:var(--primary)"></span>Kerja</span>
+            <span class="leg"><span class="dot-sq" style="background:var(--warning)"></span>Libur</span>
+            <span class="leg"><span class="dot-sq" style="background:var(--danger)"></span>Izin/Alfa</span>
+          </div>
+          <span class="pp-badge" id="apiSyncBadge">PP No. 35/2021</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SLIP GAJI & TREN -->
+    <div class="view-panel" id="slipView">
+      <div class="card">
+        <div class="card-header-title">
+          <span>Rincian Komponen Gaji</span>
+          <span class="pp-badge">Estimasi</span>
+        </div>
+        <div class="slip-row">
+          <div>
+            <span class="slip-title">1. Gaji Pokok & Tunjangan Tetap</span>
+            <span class="slip-sub" id="descBaseSalary">Gaji Pokok Penuh (100%)</span>
+          </div>
+          <span class="slip-val" id="valBaseSalary">Rp 0</span>
+        </div>
+        <div class="slip-row" id="rowUnpaidDeduct" style="display:none;">
+          <div>
+            <span class="slip-title">Potongan Izin / Alfa</span>
+            <span class="slip-sub" id="descUnpaidDeduct">0 hari tidak masuk</span>
+          </div>
+          <span class="slip-val" style="color:var(--danger)" id="valUnpaidDeduct">- Rp 0</span>
+        </div>
+        <div class="slip-row">
+          <div>
+            <span class="slip-title">2. Total Uang Lembur</span>
+            <span class="slip-sub" id="descOtStats">0 hari • 0 jam • 0 poin</span>
+          </div>
+          <span class="slip-val" style="color:var(--success)" id="valOtPay">+ Rp 0</span>
+        </div>
+        <div class="slip-row">
+          <div>
+            <span class="slip-title">3. Total Gaji Kotor (Bruto)</span>
+            <span class="slip-sub">Pendapatan sebelum potongan BPJS/Pajak</span>
+          </div>
+          <span class="slip-val" style="color:var(--primary)" id="valGrossSalary">Rp 0</span>
+        </div>
+        <div class="slip-row" id="rowBpjs">
+          <div>
+            <span class="slip-title">4. Potongan BPJS (4%)</span>
+            <span class="slip-sub" id="descBpjs">Kes 1% + JHT 2% + JP 1%</span>
+          </div>
+          <span class="slip-val" style="color:var(--danger)" id="valBpjs">- Rp 0</span>
+        </div>
+        <div class="slip-row">
+          <div>
+            <span class="slip-title">5. Pajak PPh 21</span>
+            <span class="slip-sub" id="descTax">Rp 0 jika Bruto &lt; Rp 5.400.000</span>
+          </div>
+          <span class="slip-val" id="valTax">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- Mini Bar Chart Tren 4 Bulan -->
+      <div class="card">
+        <div class="log-head" style="margin-bottom:2px;">
+          <span class="section-lbl">Tren Gaji Bersih (4 Bulan)</span>
+          <span style="font-size:0.65rem; color:var(--text-muted); font-weight:600;">Biru Muda = Lembur</span>
+        </div>
+        <div class="trend-wrap" id="trendChartWrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="log-head">
+          <span class="section-lbl" id="logSectionTitle">Riwayat Lembur & Absen</span>
+          <div class="log-actions">
+            <button class="btn-mini" id="btnCopySlip">Salin Teks</button>
+            <button class="btn-mini primary" id="btnGenerateSlipTab">Nota Gambar</button>
+          </div>
+        </div>
+        <div class="log-scroll" id="otLogList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ONBOARDING PERTAMA KALI BUKA -->
+  <div class="backdrop center" id="onboardingModal">
+    <div class="onboarding-box">
+      <div class="welcome-badge">SELAMAT DATANG</div>
+      <div class="welcome-title">Atur Profil Kerja & Gaji</div>
+      <div class="welcome-sub">Lengkapi data dasar di bawah ini agar KalenderGaji otomatis menghitung gaji, prorata, dan upah lembur (PP No. 35/2021).</div>
+
+      <div class="field-row-2">
+        <div>
+          <label for="obName">Nama Lengkap *</label>
+          <input type="text" id="obName" class="input" placeholder="Contoh: Andi Pratama" />
+        </div>
+        <div>
+          <label for="obCompany">Perusahaan / PT</label>
+          <input type="text" id="obCompany" class="input" placeholder="Opsional" />
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div>
+          <label for="obSalary">Gaji Pokok (Rp) *</label>
+          <input type="number" id="obSalary" class="input" min="0" step="1000" placeholder="5000000" />
+        </div>
+        <div>
+          <label for="obAllowance">Tunjangan Tetap (Rp)</label>
+          <input type="number" id="obAllowance" class="input" min="0" step="1000" placeholder="0 (Opsional)" />
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div>
+          <label for="obStartDate">Tanggal Mulai Kerja</label>
+          <input type="date" id="obStartDate" class="input" />
+        </div>
+        <div>
+          <label for="obCutoffMode">Periode Cut-Off</label>
+          <select id="obCutoffMode" class="select">
+            <option value="month_end">Tgl 1 – Akhir Bulan</option>
+            <option value="custom">Custom Cut-Off</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="obCustomCutoffGroup" style="display:none;">
+        <label for="obCutoffDay">Tanggal Mulai Cut-Off (Misal: 26 untuk Tgl 26 – 25)</label>
+        <input type="number" id="obCutoffDay" class="input" min="2" max="28" value="26" />
+      </div>
+
+      <div class="switch-box">
+        <div>
+          <div style="font-size:0.78rem; font-weight:700;">Potongan BPJS Karyawan (4%)</div>
+          <div style="font-size:0.66rem; color:var(--text-muted);">BPJS Kesehatan 1% + JHT 2% + JP 1%</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="obBpjsActive" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button type="button" class="btn btn-ok btn-full" id="btnFinishOnboarding">Mulai Gunakan KalenderGaji</button>
+    </div>
+  </div>
+
+  <!-- Modal Nota Gambar (Receipt Image Preview + Theme Switcher) -->
+  <div class="backdrop center" id="receiptModal">
+    <div class="receipt-modal-box">
+      <div class="sheet-head" style="margin-bottom:0;">
+        <div class="sheet-title">Nota Slip Gaji</div>
+        <button class="close-btn" id="closeReceiptModal">✕</button>
+      </div>
+
+      <div class="theme-pills">
+        <button type="button" class="r-theme-btn active" data-rtheme="classic">Nota Klasik</button>
+        <button type="button" class="r-theme-btn" data-rtheme="corporate">Formal Biru</button>
+        <button type="button" class="r-theme-btn" data-rtheme="dark">Dark Elegan</button>
+      </div>
+
+      <div class="receipt-preview-wrap">
+        <img id="receiptImgPreview" alt="Nota Slip Gaji" />
+      </div>
+      <div class="btn-grid-equal">
+        <button type="button" class="btn btn-sec" id="btnDownloadReceipt">Simpan Gambar</button>
+        <button type="button" class="btn btn-ok" id="btnShareReceipt">Bagikan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Input / Edit Lembur & Kehadiran -->
+  <div class="backdrop" id="otModal">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title" id="otModalDateTitle">Senin, 1 Desember 2026</div>
+          <div style="font-size:0.72rem; color:var(--danger); font-weight:700; margin-top:2px;" id="otModalHolidayName"></div>
+        </div>
+        <button class="close-btn" id="closeOtModal">✕</button>
+      </div>
+
+      <div class="banner w" id="otDayTypeBanner">Hari Kerja Normal (Jam ke-1 ×1.5, Jam ke-2+ ×2)</div>
+
+      <div class="field" id="attendanceStatusGroup">
+        <label for="inputAttendanceStatus">Status Kehadiran</label>
+        <select id="inputAttendanceStatus" class="select">
+          <option value="present">Hadir Kerja Normal</option>
+          <option value="paid_leave">Cuti Tahunan / Sakit Surat Dokter (Dibayar)</option>
+          <option value="unpaid_leave">Izin / Alfa Tidak Masuk (Potong Gaji 1 Hari)</option>
+        </select>
+      </div>
+
+      <div class="switch-box" id="customHolidayBox">
+        <div>
+          <div style="font-size:0.76rem; font-weight:700;">Tandai Libur / Cuti Bersama PT</div>
+          <div style="font-size:0.65rem; color:var(--text-muted);">Gunakan tarif lembur hari libur (×2, ×3, ×4)</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleCustomHoliday" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="overtimeInputSection">
+        <div class="shortcuts">
+          <button type="button" class="sc-btn" data-hours="1">1 Jam</button>
+          <button type="button" class="sc-btn" data-hours="1.5">1.5 Jam</button>
+          <button type="button" class="sc-btn" data-hours="2">2 Jam</button>
+          <button type="button" class="sc-btn" data-hours="8">8 Jam</button>
+        </div>
+
+        <div class="field">
+          <label for="inputOtHours">Durasi Lembur (Jam)</label>
+          <input type="number" id="inputOtHours" class="input" step="0.5" min="0" max="24" placeholder="0" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inputOtNote">Catatan (Opsional)</label>
+        <input type="text" id="inputOtNote" class="input" placeholder="Misal: Lembur shift / Izin keperluan keluarga" />
+      </div>
+
+      <div class="preview-box">
+        <div>
+          <div id="previewTopLabel">Pengali: <strong id="previewPoints">0 poin</strong></div>
+          <div style="font-size:0.69rem; color:var(--text-muted);" id="previewFormula">0 × Rp 0</div>
+        </div>
+        <div style="font-size:1rem; font-weight:800; color:var(--primary);" id="previewNominal">Rp 0</div>
+      </div>
+
+      <div class="btn-grid">
+        <button type="button" class="btn btn-del" id="btnDeleteOt">Reset Hari Ini</button>
+        <button type="button" class="btn btn-ok" id="btnSaveOt">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Settings -->
+  <div class="backdrop" id="settingsModal">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">Pengaturan Profil & Gaji</div>
+        <button class="close-btn" id="closeSettingsModal">✕</button>
+      </div>
+
+      <div class="field-row-2">
+        <div>
+          <label for="setEmployeeName">Nama Karyawan</label>
+          <input type="text" id="setEmployeeName" class="input" placeholder="Nama Lengkap" />
+        </div>
+        <div>
+          <label for="setCompanyName">Perusahaan / PT</label>
+          <input type="text" id="setCompanyName" class="input" placeholder="Opsional" />
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div>
+          <label for="setBaseSalary">Gaji Pokok (Rp)</label>
+          <input type="number" id="setBaseSalary" class="input" min="0" step="1000" />
+        </div>
+        <div>
+          <label for="setAllowance">Tunjangan Tetap (Rp)</label>
+          <input type="number" id="setAllowance" class="input" min="0" step="1000" />
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div>
+          <label for="setStartDate">Tanggal Mulai Kerja</label>
+          <input type="date" id="setStartDate" class="input" />
+        </div>
+        <div>
+          <label for="setCutoffMode">Periode Cut-Off</label>
+          <select id="setCutoffMode" class="select">
+            <option value="month_end">Tgl 1 – Akhir Bulan</option>
+            <option value="custom">Custom Cut-Off</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="customCutoffGroup" style="display:none;">
+        <label for="setCutoffDay">Tanggal Mulai Cut-Off (Misal: 26)</label>
+        <input type="number" id="setCutoffDay" class="input" min="2" max="28" value="26" />
+      </div>
+
+      <div class="switch-box">
+        <div>
+          <div style="font-size:0.8rem; font-weight:700;">Potongan BPJS (4%)</div>
+          <div style="font-size:0.68rem; color:var(--text-muted);">Kesehatan 1% + JHT 2% + JP 1%</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="setBpjsActive" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Backup & Restore JSON -->
+      <div class="backup-box">
+        <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); margin-bottom:7px;">Cadangkan & Pulihkan Data (.JSON)</div>
+        <div class="btn-grid-equal">
+          <button type="button" class="btn btn-sec" id="btnExportJson">Export Backup</button>
+          <button type="button" class="btn btn-sec" id="btnImportJsonTrigger">Import Backup</button>
+          <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <div class="btn-grid">
+        <button type="button" class="btn btn-del" id="btnResetAll">Hapus Semua</button>
+        <button type="button" class="btn btn-ok" id="btnSaveSettings">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Tersimpan</div>
+
+  <script>
+    const STORAGE_KEY_SETTINGS = 'public_payroll_settings_v2';
+    const STORAGE_KEY_OVERTIME = 'public_payroll_overtime_v1';
+    const STORAGE_KEY_ATTENDANCE = 'public_payroll_attendance_v1';
+    const STORAGE_KEY_CUSTOM_HOLIDAYS = 'public_payroll_custom_holidays_v1';
+    const STORAGE_KEY_HOLIDAY_CACHE = 'public_payroll_holiday_cache_v1';
+    const STORAGE_KEY_THEME = 'public_payroll_theme_v1';
+
+    const DEFAULT_SETTINGS = {
+      isConfigured: false,
+      employeeName: '',
+      companyName: '',
+      baseSalary: 0,
+      fixedAllowance: 0,
+      startDate: '',
+      cutoffMode: 'month_end',
+      cutoffStartDay: 26,
+      bpjsActive: true
+    };
+
+    const BUILTIN_HOLIDAYS = {
+      '2026-01-01': 'Tahun Baru 2026 Masehi',
+      '2026-01-16': 'Isra Mikraj Nabi Muhammad SAW',
+      '2026-02-17': 'Tahun Baru Imlek 2577',
+      '2026-03-19': 'Hari Suci Nyepi',
+      '2026-03-20': 'Hari Raya Idul Fitri 1447 H',
+      '2026-03-21': 'Hari Raya Idul Fitri 1447 H',
+      '2026-04-03': 'Wafat Yesus Kristus',
+      '2026-05-01': 'Hari Buruh Internasional',
+      '2026-05-14': 'Kenaikan Yesus Kristus',
+      '2026-05-27': 'Hari Raya Idul Adha 1447 H',
+      '2026-05-31': 'Hari Raya Waisak 2570 BE',
+      '2026-06-01': 'Hari Lahir Pancasila',
+      '2026-06-16': 'Tahun Baru Islam 1448 H',
+      '2026-08-17': 'Hari Kemerdekaan RI',
+      '2026-08-25': 'Maulid Nabi Muhammad SAW',
+      '2026-12-25': 'Hari Raya Natal',
+      '2027-01-01': 'Tahun Baru 2027 Masehi',
+      '2027-01-05': 'Isra Mikraj Nabi Muhammad SAW',
+      '2027-02-06': 'Tahun Baru Imlek 2578',
+      '2027-03-09': 'Hari Suci Nyepi',
+      '2027-03-10': 'Hari Raya Idul Fitri 1448 H',
+      '2027-03-11': 'Hari Raya Idul Fitri 1448 H',
+      '2027-03-26': 'Wafat Yesus Kristus',
+      '2027-05-01': 'Hari Buruh Internasional',
+      '2027-05-06': 'Kenaikan Yesus Kristus',
+      '2027-05-16': 'Hari Raya Idul Adha 1448 H',
+      '2027-05-20': 'Hari Raya Waisak 2571 BE',
+      '2027-06-01': 'Hari Lahir Pancasila',
+      '2027-06-06': 'Tahun Baru Islam 1449 H',
+      '2027-08-15': 'Maulid Nabi Muhammad SAW',
+      '2027-08-17': 'Hari Kemerdekaan RI',
+      '2027-12-25': 'Hari Raya Natal'
+    };
+
+    const SPECIAL_OBSERVANCES = {
+      '2026-02-18': 'Perkiraan 1 Ramadhan 1447 H',
+      '2027-02-08': 'Perkiraan 1 Ramadhan 1448 H'
+    };
+
+    const MONTH_NAMES = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+    const nowInit = new Date();
+    let settings = loadJSON(STORAGE_KEY_SETTINGS, DEFAULT_SETTINGS, true);
+    let overtimeData = loadJSON(STORAGE_KEY_OVERTIME, {});
+    let attendanceData = loadJSON(STORAGE_KEY_ATTENDANCE, {});
+    let customHolidays = loadJSON(STORAGE_KEY_CUSTOM_HOLIDAYS, {});
+    let apiHolidayCache = loadJSON(STORAGE_KEY_HOLIDAY_CACHE, {});
+    let fetchedYears = new Set();
+
+    let viewYear = nowInit.getFullYear();
+    let viewMonth = nowInit.getMonth();
+    let selectedDateStr = null;
+
+    let isBatchMode = false;
+    let selectedBatchDates = new Set();
+
+    let receiptTheme = 'classic';
+    let latestReceiptDataUrl = null;
+
+    function loadJSON(key, fallback, mergeObj = false) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return mergeObj ? { ...fallback } : JSON.parse(JSON.stringify(fallback));
+        const parsed = JSON.parse(raw);
+        return mergeObj ? { ...fallback, ...parsed } : parsed;
+      } catch {
+        return mergeObj ? { ...fallback } : JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveAllStorage() {
+      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+      localStorage.setItem(STORAGE_KEY_OVERTIME, JSON.stringify(overtimeData));
+      localStorage.setItem(STORAGE_KEY_ATTENDANCE, JSON.stringify(attendanceData));
+      localStorage.setItem(STORAGE_KEY_CUSTOM_HOLIDAYS, JSON.stringify(customHolidays));
+    }
+
+    function checkFirstTimeSetup() {
+      if (!settings.isConfigured) {
+        document.getElementById('obName').value = settings.employeeName || '';
+        document.getElementById('obCompany').value = settings.companyName || '';
+        document.getElementById('obSalary').value = settings.baseSalary > 0 ? settings.baseSalary : '';
+        document.getElementById('obAllowance').value = settings.fixedAllowance > 0 ? settings.fixedAllowance : '';
+        document.getElementById('obStartDate').value = settings.startDate || '';
+        document.getElementById('obCutoffMode').value = settings.cutoffMode || 'month_end';
+        document.getElementById('obCutoffDay').value = settings.cutoffStartDay || 26;
+        document.getElementById('obBpjsActive').checked = settings.bpjsActive;
+        document.getElementById('obCustomCutoffGroup').style.display =
+          settings.cutoffMode === 'custom' ? 'block' : 'none';
+        document.getElementById('onboardingModal').classList.add('open');
+      }
+    }
+
+    document.getElementById('obCutoffMode').addEventListener('change', (e) => {
+      document.getElementById('obCustomCutoffGroup').style.display =
+        e.target.value === 'custom' ? 'block' : 'none';
+    });
+
+    document.getElementById('btnFinishOnboarding').addEventListener('click', () => {
+      const name = document.getElementById('obName').value.trim();
+      const salary = Number(document.getElementById('obSalary').value);
+
+      if (!name) {
+        showToast('Masukkan nama Anda terlebih dahulu');
+        document.getElementById('obName').focus();
+        return;
+      }
+      if (!salary || salary <= 0) {
+        showToast('Masukkan nominal Gaji Pokok yang valid');
+        document.getElementById('obSalary').focus();
+        return;
+      }
+
+      settings.isConfigured = true;
+      settings.employeeName = name;
+      settings.companyName = document.getElementById('obCompany').value.trim();
+      settings.baseSalary = salary;
+      settings.fixedAllowance = Math.max(0, Number(document.getElementById('obAllowance').value) || 0);
+      settings.startDate = document.getElementById('obStartDate').value || '';
+      settings.cutoffMode = document.getElementById('obCutoffMode').value;
+      settings.cutoffStartDay = Math.min(28, Math.max(2, Number(document.getElementById('obCutoffDay').value) || 26));
+      settings.bpjsActive = document.getElementById('obBpjsActive').checked;
+
+      saveAllStorage();
+      document.getElementById('onboardingModal').classList.remove('open');
+      renderAll();
+      showToast(`Profil ${name} siap digunakan!`);
+    });
+
+    async function syncHolidaysForYear(year) {
+      if (fetchedYears.has(year)) return;
+      fetchedYears.add(year);
+
+      const badge = document.getElementById('apiSyncBadge');
+      try {
+        const res = await fetch(`https://dayoffapi.vercel.app/api?year=${year}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            data.forEach(item => {
+              const parts = String(item.tanggal).split('-');
+              if (parts.length === 3) {
+                const norm = `${parts[0]}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}`;
+                if (!item.is_cuti) {
+                  apiHolidayCache[norm] = item.keterangan;
+                }
+              }
+            });
+            localStorage.setItem(STORAGE_KEY_HOLIDAY_CACHE, JSON.stringify(apiHolidayCache));
+            if (badge) badge.textContent = 'Tgl Merah Sinkron';
+            renderAll();
+            return;
+          }
+        }
+      } catch {
+        try {
+          const res2 = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/ID`);
+          if (res2.ok) {
+            const data2 = await res2.json();
+            if (Array.isArray(data2)) {
+              data2.forEach(h => {
+                apiHolidayCache[h.date] = h.localName || h.name;
+              });
+              localStorage.setItem(STORAGE_KEY_HOLIDAY_CACHE, JSON.stringify(apiHolidayCache));
+              if (badge) badge.textContent = 'Tgl Merah Sinkron';
+              renderAll();
+            }
+          }
+        } catch {}
+      }
+    }
+
+    function getHolidayName(dateStr) {
+      return customHolidays[dateStr] || apiHolidayCache[dateStr] || BUILTIN_HOLIDAYS[dateStr] || null;
+    }
+
+    function toDateStr(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function parseDateStr(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function formatCompactRp(num) {
+      const r = Math.round(num);
+      if (r >= 1000000) return 'Rp ' + (r / 1000000).toFixed(2).replace('.', ',') + 'jt';
+      if (r >= 1000) return 'Rp ' + Math.round(r / 1000) + 'rb';
+      return 'Rp ' + r;
+    }
+
+    function formatShortBadge(num) {
+      const r = Math.round(num);
+      if (r >= 1000) return (r / 1000).toFixed(1).replace('.0', '').replace('.', ',') + 'k';
+      return `${r}`;
+    }
+
+    function getDayInfo(dateStr) {
+      const d = parseDateStr(dateStr);
+      const dow = d.getDay();
+      const holidayName = getHolidayName(dateStr);
+      const observanceName = SPECIAL_OBSERVANCES[dateStr] || null;
+      const isWeekend = dow === 0 || dow === 6;
+      const isHoliday = isWeekend || Boolean(holidayName);
+      return {
+        dateObj: d,
+        dayName: DAY_NAMES[dow],
+        holidayName,
+        observanceName,
+        isWeekend,
+        isHoliday,
+        isWorkday: !isHoliday
+      };
+    }
+
+    function calculateOvertimePoints(hours, isHoliday) {
+      const h = Number(hours) || 0;
+      if (h <= 0) return 0;
+      if (!isHoliday) return h <= 1 ? h * 1.5 : 1.5 + (h - 1) * 2;
+      if (h <= 8) return h * 2;
+      if (h <= 9) return 16 + (h - 8) * 3;
+      return 19 + (h - 9) * 4;
+    }
+
+    function getActivePeriodRange(year, month) {
+      if (settings.cutoffMode === 'custom') {
+        const sd = Math.min(28, Math.max(2, Number(settings.cutoffStartDay) || 26));
+        return { startDate: new Date(year, month - 1, sd), endDate: new Date(year, month, sd - 1) };
+      }
+      return { startDate: new Date(year, month, 1), endDate: new Date(year, month + 1, 0) };
+    }
+
+    function getISOWeekKey(d) {
+      const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      const dayNum = date.getUTCDay() || 7;
+      date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+      return `${date.getUTCFullYear()}-W${weekNo}`;
+    }
+
+    function calculatePeriodPayroll(year, month) {
+      const gp = Number(settings.baseSalary) || 0;
+      const allowance = Number(settings.fixedAllowance) || 0;
+      const monthlyFixed = gp + allowance;
+      const hourlyRate = monthlyFixed / 173;
+
+      const { startDate, endDate } = getActivePeriodRange(year, month);
+      const joinDate = settings.startDate ? parseDateStr(settings.startDate) : null;
+
+      let totalWorkDaysPeriod = 0;
+      let actualWorkDays = 0;
+      let unpaidAbsenceDays = 0;
+
+      let otDaysCount = 0;
+      let totalOtHours = 0;
+      let totalOtPoints = 0;
+      let totalOtPayRaw = 0;
+      const periodEntries = [];
+      const weeklyHoursMap = {};
+
+      const cursor = new Date(startDate);
+      while (cursor <= endDate) {
+        const dStr = toDateStr(cursor);
+        const info = getDayInfo(dStr);
+        const att = attendanceData[dStr];
+
+        if (info.isWorkday) {
+          totalWorkDaysPeriod++;
+          if (!joinDate || cursor >= joinDate) {
+            actualWorkDays++;
+          }
+          if (att && att.status === 'unpaid_leave') {
+            unpaidAbsenceDays++;
+          }
+        }
+
+        if (att && (att.status === 'unpaid_leave' || att.status === 'paid_leave')) {
+          periodEntries.push({
+            type: 'attendance',
+            status: att.status,
+            dateStr: dStr,
+            dayName: info.dayName,
+            dayNum: cursor.getDate(),
+            monthShort: MONTH_NAMES[cursor.getMonth()].slice(0, 3),
+            note: att.note || (att.status === 'unpaid_leave' ? 'Izin / Alfa (Potong Gaji)' : 'Cuti / Sakit Dibayar')
+          });
+        }
+
+        const entry = overtimeData[dStr];
+        if (entry && Number(entry.hours) > 0) {
+          const hrs = Number(entry.hours);
+          const pts = calculateOvertimePoints(hrs, info.isHoliday);
+          const payRaw = pts * hourlyRate;
+
+          otDaysCount++;
+          totalOtHours += hrs;
+          totalOtPoints += pts;
+          totalOtPayRaw += payRaw;
+
+          const wk = getISOWeekKey(cursor);
+          weeklyHoursMap[wk] = (weeklyHoursMap[wk] || 0) + hrs;
+
+          periodEntries.push({
+            type: 'overtime',
+            dateStr: dStr,
+            dayName: info.dayName,
+            dayNum: cursor.getDate(),
+            monthShort: MONTH_NAMES[cursor.getMonth()].slice(0, 3),
+            isHoliday: info.isHoliday,
+            hours: hrs,
+            points: pts,
+            payRaw,
+            note: entry.note || ''
+          });
+        }
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      const maxWeeklyHours = Object.values(weeklyHoursMap).reduce((m, v) => Math.max(m, v), 0);
+
+      // Bulan terlewat tetap menghitung saldo penuh 100%, prorata hanya berlaku di bulan masuk kerja
+      const isJoinMonthProrated = actualWorkDays > 0 && actualWorkDays < totalWorkDaysPeriod;
+      const isFullMonth = !isJoinMonthProrated;
+      const proratedFixedRaw = isJoinMonthProrated
+        ? (actualWorkDays / totalWorkDaysPeriod) * monthlyFixed
+        : monthlyFixed;
+
+      const unpaidDeductRaw = (unpaidAbsenceDays > 0 && totalWorkDaysPeriod > 0)
+        ? (unpaidAbsenceDays / totalWorkDaysPeriod) * monthlyFixed
+        : 0;
+
+      const netBaseFixedRaw = Math.max(0, proratedFixedRaw - unpaidDeductRaw);
+      const grossSalaryRaw = netBaseFixedRaw + totalOtPayRaw;
+
+      const bpjsKesRaw = settings.bpjsActive ? monthlyFixed * 0.01 : 0;
+      const bpjsTkRaw = settings.bpjsActive ? monthlyFixed * 0.03 : 0;
+      const bpjsTotalRaw = bpjsKesRaw + bpjsTkRaw;
+      const taxRaw = grossSalaryRaw >= 5400000 ? (grossSalaryRaw - 5400000) * 0.05 : 0;
+      const netSalaryRaw = Math.max(0, grossSalaryRaw - bpjsTotalRaw - taxRaw);
+
+      return {
+        startDate, endDate, gp, allowance, monthlyFixed, hourlyRate,
+        totalWorkDaysPeriod, actualWorkDays, isFullMonth,
+        unpaidAbsenceDays, unpaidDeductRaw, proratedFixedRaw, netBaseFixedRaw,
+        otDaysCount, totalOtHours, totalOtPoints, totalOtPayRaw, maxWeeklyHours,
+        grossSalaryRaw, bpjsKesRaw, bpjsTkRaw, bpjsTotalRaw, taxRaw, netSalaryRaw,
+        periodEntries
+      };
+    }
+
+    function renderAll() {
+      syncHolidaysForYear(viewYear);
+      const p = calculatePeriodPayroll(viewYear, viewMonth);
+
+      document.getElementById('currentMonthLabel').textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+      const todayNow = new Date();
+      const isCurrentMonth = viewYear === todayNow.getFullYear() && viewMonth === todayNow.getMonth();
+      document.getElementById('btnTodayJump').classList.toggle('visible', !isCurrentMonth);
+
+      const sTxt = `${p.startDate.getDate()} ${MONTH_NAMES[p.startDate.getMonth()].slice(0, 3)}`;
+      const eTxt = `${p.endDate.getDate()} ${MONTH_NAMES[p.endDate.getMonth()].slice(0, 3)} ${p.endDate.getFullYear()}`;
+      document.getElementById('periodRangeText').textContent = `${sTxt} – ${eTxt}`;
+
+      const compSuffix = settings.companyName ? ` • ${settings.companyName}` : '';
+      document.getElementById('heroProfileName').textContent = `${settings.employeeName || 'Karyawan'}${compSuffix}`;
+
+      const wkPill = document.getElementById('weeklyCapPill');
+      wkPill.textContent = `Maks Minggu: ${p.maxWeeklyHours}j / 18j`;
+      wkPill.classList.toggle('over-cap', p.maxWeeklyHours > 18);
+
+      document.getElementById('valNetSalary').textContent = formatRupiah(p.netSalaryRaw);
+      const workTxt = p.isFullMonth ? `${p.totalWorkDaysPeriod} hr kerja` : `Prorata ${p.actualWorkDays}/${p.totalWorkDaysPeriod} hr`;
+      document.getElementById('subWorkDays').textContent = `${formatRupiah(p.hourlyRate)}/j • ${workTxt}`;
+
+      document.getElementById('heroBaseLabel').textContent = p.allowance > 0 ? 'Gaji + Tunj.' : 'Gaji Pokok';
+      document.getElementById('heroBase').textContent = formatCompactRp(p.netBaseFixedRaw);
+      document.getElementById('heroOtLabel').textContent = `Lembur (${p.totalOtHours}j)`;
+      document.getElementById('heroOt').textContent = `+${formatCompactRp(p.totalOtPayRaw)}`;
+
+      const totalAllDeduct = p.bpjsTotalRaw + p.taxRaw;
+      document.getElementById('heroDeductLabel').textContent = p.taxRaw > 0 ? 'BPJS + PPh21' : 'Pot. BPJS';
+      document.getElementById('heroBpjs').textContent = totalAllDeduct > 0 ? `-${formatCompactRp(totalAllDeduct)}` : 'Rp 0';
+      document.getElementById('tabOtCount').textContent = p.periodEntries.length;
+
+      document.getElementById('valBaseSalary').textContent = formatRupiah(p.proratedFixedRaw);
+      const baseNote = p.isFullMonth
+        ? (p.allowance > 0 ? `GP ${formatRupiah(p.gp)} + Tunj ${formatRupiah(p.allowance)}` : 'Gaji Pokok Penuh (100%)')
+        : `Prorata ${p.actualWorkDays}/${p.totalWorkDaysPeriod} hari kerja`;
+      document.getElementById('descBaseSalary').textContent = baseNote;
+
+      const rowUnpaid = document.getElementById('rowUnpaidDeduct');
+      if (p.unpaidAbsenceDays > 0) {
+        rowUnpaid.style.display = 'flex';
+        document.getElementById('descUnpaidDeduct').textContent = `${p.unpaidAbsenceDays} hari izin/alfa (${p.unpaidAbsenceDays}/${p.totalWorkDaysPeriod})`;
+        document.getElementById('valUnpaidDeduct').textContent = `- ${formatRupiah(p.unpaidDeductRaw)}`;
+      } else {
+        rowUnpaid.style.display = 'none';
+      }
+
+      document.getElementById('descOtStats').textContent = `${p.otDaysCount} hari • ${p.totalOtHours} jam • ${p.totalOtPoints} poin`;
+      document.getElementById('valOtPay').textContent = `+ ${formatRupiah(p.totalOtPayRaw)}`;
+      document.getElementById('valGrossSalary').textContent = formatRupiah(p.grossSalaryRaw);
+
+      const rowBpjs = document.getElementById('rowBpjs');
+      rowBpjs.style.opacity = settings.bpjsActive ? '1' : '0.45';
+      document.getElementById('descBpjs').textContent = settings.bpjsActive
+        ? `Kes ${formatRupiah(p.bpjsKesRaw)} + TK ${formatRupiah(p.bpjsTkRaw)}`
+        : 'Potongan BPJS nonaktif';
+      document.getElementById('valBpjs').textContent = settings.bpjsActive ? `- ${formatRupiah(p.bpjsTotalRaw)}` : 'Rp 0';
+
+      document.getElementById('valTax').textContent = p.taxRaw > 0 ? `- ${formatRupiah(p.taxRaw)}` : 'Rp 0';
+      document.getElementById('descTax').textContent = p.grossSalaryRaw < 5400000
+        ? 'Rp 0 (Bruto < Rp 5.400.000)'
+        : 'Estimasi PPh 21 (Bruto ≥ Rp 5.400.000)';
+
+      renderCalendarGrid(p);
+      renderTrendChart();
+      renderOtLogList(p);
+    }
+
+    function renderCalendarGrid(p) {
+      const grid = document.getElementById('calendarGrid');
+      const holidayStrip = document.getElementById('monthHolidayList');
+      grid.innerHTML = '';
+      holidayStrip.innerHTML = '';
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      const lastDay = new Date(viewYear, viewMonth + 1, 0);
+      const startWeekday = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = lastDay.getDate();
+      const todayStr = toDateStr(new Date());
+
+      const monthEvents = [];
+
+      for (let i = 0; i < startWeekday; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'day-cell empty-cell';
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dObj = new Date(viewYear, viewMonth, day);
+        const dStr = toDateStr(dObj);
+        const info = getDayInfo(dStr);
+        const entry = overtimeData[dStr];
+        const att = attendanceData[dStr];
+
+        if (info.holidayName) {
+          monthEvents.push({ day, title: info.holidayName, isRed: true });
+        } else if (info.observanceName) {
+          monthEvents.push({ day, title: info.observanceName, isRed: false });
+        }
+
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+        if (info.isHoliday) cell.classList.add('is-holiday');
+        if (dStr === todayStr) cell.classList.add('today');
+        if (entry && Number(entry.hours) > 0) cell.classList.add('has-ot');
+        if (att && att.status === 'unpaid_leave') cell.classList.add('att-unpaid');
+        if (att && att.status === 'paid_leave') cell.classList.add('att-leave');
+        if (isBatchMode && selectedBatchDates.has(dStr)) cell.classList.add('batch-selected');
+
+        const top = document.createElement('div');
+        top.className = 'day-top';
+        let dotHtml = '';
+        if (info.holidayName) dotHtml = '<span class="h-dot"></span>';
+        else if (info.observanceName) dotHtml = '<span class="h-dot info-only"></span>';
+
+        top.innerHTML = `<span class="day-num">${day}</span>${dotHtml}`;
+        cell.appendChild(top);
+
+        if (att && att.status === 'unpaid_leave') {
+          const badge = document.createElement('div');
+          badge.className = 'att-pill unpaid';
+          badge.textContent = 'IZIN/ALFA';
+          cell.appendChild(badge);
+        } else if (att && att.status === 'paid_leave') {
+          const badge = document.createElement('div');
+          badge.className = 'att-pill leave';
+          badge.textContent = 'CUTI/SKT';
+          cell.appendChild(badge);
+        } else if (entry && Number(entry.hours) > 0) {
+          const hrs = Number(entry.hours);
+          const pay = calculateOvertimePoints(hrs, info.isHoliday) * p.hourlyRate;
+          const badge = document.createElement('div');
+          badge.className = 'ot-pill';
+          badge.textContent = `+${hrs}j·${formatShortBadge(pay)}`;
+          cell.appendChild(badge);
+        }
+
+        cell.addEventListener('click', () => {
+          if (isBatchMode) {
+            if (selectedBatchDates.has(dStr)) selectedBatchDates.delete(dStr);
+            else selectedBatchDates.add(dStr);
+            updateBatchBar();
+            renderCalendarGrid(p);
+          } else {
+            openOtModal(dStr);
+          }
+        });
+        grid.appendChild(cell);
+      }
+
+      if (monthEvents.length === 0) {
+        holidayStrip.style.display = 'none';
+      } else {
+        holidayStrip.style.display = 'flex';
+        monthEvents.forEach(ev => {
+          const chip = document.createElement('div');
+          chip.className = ev.isRed ? 'holiday-chip' : 'holiday-chip info';
+          chip.innerHTML = `<span>${ev.day} ${MONTH_NAMES[viewMonth].slice(0, 3)} — ${ev.title}</span><span class="holiday-tag-pill">${ev.isRed ? 'Libur' : 'Info'}</span>`;
+          holidayStrip.appendChild(chip);
+        });
+      }
+    }
+
+    function updateBatchBar() {
+      const bar = document.getElementById('batchActionBar');
+      const btn = document.getElementById('btnToggleBatch');
+      const hint = document.getElementById('calModeHint');
+
+      btn.classList.toggle('active', isBatchMode);
+      btn.innerHTML = isBatchMode
+        ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Selesai`
+        : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Pilih Banyak`;
+      hint.textContent = isBatchMode ? 'Ketuk beberapa tanggal lalu pilih jam' : 'Ketuk tanggal untuk input lembur/izin';
+
+      if (isBatchMode) {
+        bar.classList.add('open');
+        document.getElementById('batchCountText').textContent = `${selectedBatchDates.size} tanggal dipilih`;
+      } else {
+        bar.classList.remove('open');
+      }
+    }
+
+    document.getElementById('btnToggleBatch').addEventListener('click', () => {
+      isBatchMode = !isBatchMode;
+      selectedBatchDates.clear();
+      updateBatchBar();
+      renderAll();
+    });
+
+    document.getElementById('btnClearBatchSelection').addEventListener('click', () => {
+      isBatchMode = false;
+      selectedBatchDates.clear();
+      updateBatchBar();
+      renderAll();
+    });
+
+    document.querySelectorAll('.b-act').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (selectedBatchDates.size === 0) {
+          showToast('Pilih minimal 1 tanggal di kalender');
+          return;
+        }
+        const hrs = parseFloat(btn.dataset.batchHrs);
+        const count = selectedBatchDates.size;
+
+        selectedBatchDates.forEach(dStr => {
+          if (hrs <= 0) {
+            delete overtimeData[dStr];
+          } else {
+            delete attendanceData[dStr];
+            overtimeData[dStr] = { hours: hrs, note: 'Input massal' };
+          }
+        });
+
+        saveAllStorage();
+        selectedBatchDates.clear();
+        isBatchMode = false;
+        updateBatchBar();
+        renderAll();
+        showToast(hrs > 0 ? `+${hrs} jam diterapkan ke ${count} tanggal` : `Lembur dihapus dari ${count} tanggal`);
+      });
+    });
+
+    function renderTrendChart() {
+      const wrap = document.getElementById('trendChartWrap');
+      wrap.innerHTML = '';
+
+      const monthsData = [];
+      for (let offset = -3; offset <= 0; offset++) {
+        let m = viewMonth + offset;
+        let y = viewYear;
+        while (m < 0) { m += 12; y--; }
+        while (m > 11) { m -= 12; y++; }
+        const calc = calculatePeriodPayroll(y, m);
+        monthsData.push({
+          label: MONTH_NAMES[m].slice(0, 3),
+          isCurrent: offset === 0,
+          base: calc.netBaseFixedRaw,
+          ot: calc.totalOtPayRaw,
+          net: calc.netSalaryRaw
+        });
+      }
+
+      const maxVal = Math.max(1, ...monthsData.map(d => d.base + d.ot));
+
+      monthsData.forEach(d => {
+        const basePct = Math.round((d.base / maxVal) * 100);
+        const otPct = Math.round((d.ot / maxVal) * 100);
+        const col = document.createElement('div');
+        col.className = `trend-col ${d.isCurrent ? 'active' : ''}`;
+        col.innerHTML = `
+          <span class="trend-val">${formatCompactRp(d.net).replace('Rp ', '')}</span>
+          <div class="trend-bar-bg">
+            <div class="trend-bar-ot" style="height:${otPct}%"></div>
+            <div class="trend-bar-base" style="height:${basePct}%"></div>
+          </div>
+          <span class="trend-lbl">${d.label}</span>
+        `;
+        wrap.appendChild(col);
+      });
+    }
+
+    function renderOtLogList(p) {
+      const list = document.getElementById('otLogList');
+      list.innerHTML = '';
+
+      if (p.periodEntries.length === 0) {
+        list.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:0.76rem;">
+          Belum ada catatan lembur atau izin di periode ini.
+        </div>`;
+        return;
+      }
+
+      p.periodEntries.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'log-item';
+
+        if (item.type === 'attendance') {
+          const isUnpaid = item.status === 'unpaid_leave';
+          el.innerHTML = `
+            <div>
+              <div style="font-weight:700;">
+                ${item.dayName}, ${item.dayNum} ${item.monthShort}
+                <span class="tag ${isUnpaid ? 'tag-a' : 'tag-w'}">${isUnpaid ? 'Izin/Alfa' : 'Cuti/Sakit'}</span>
+              </div>
+              <div style="font-size:0.69rem; color:var(--text-muted); margin-top:2px;">${item.note}</div>
+            </div>
+            <div style="font-weight:800; color:${isUnpaid ? 'var(--danger)' : 'var(--text-muted)'};">
+              ${isUnpaid ? 'Potong 1 Hr' : 'Dibayar'}
+            </div>
+          `;
+        } else {
+          el.innerHTML = `
+            <div>
+              <div style="font-weight:700;">
+                ${item.dayName}, ${item.dayNum} ${item.monthShort}
+                <span class="tag ${item.isHoliday ? 'tag-h' : 'tag-w'}">${item.isHoliday ? 'Libur' : 'Kerja'}</span>
+              </div>
+              <div style="font-size:0.69rem; color:var(--text-muted); margin-top:2px;">
+                ${item.hours} jam (${item.points} poin)${item.note ? ' • ' + item.note : ''}
+              </div>
+            </div>
+            <div style="font-weight:800; color:var(--primary);">${formatRupiah(item.payRaw)}</div>
+          `;
+        }
+
+        el.addEventListener('click', () => openOtModal(item.dateStr));
+        list.appendChild(el);
+      });
+    }
+
+    const RECEIPT_PALETTES = {
+      classic: {
+        bg: '#fffdf9',
+        tooth: '#cbd5e1',
+        border: '#e2e8f0',
+        accent: '#0369a1',
+        title: '#0f172a',
+        sub: '#475569',
+        dash: '#cbd5e1',
+        label: '#334155',
+        val: '#0f172a',
+        plus: '#059669',
+        minus: '#e11d48',
+        thpBg: '#e0f2fe',
+        thpLabel: '#0369a1',
+        thpVal: '#0f172a',
+        holidayLabel: '#b45309',
+        headerBanner: false
+      },
+      corporate: {
+        bg: '#ffffff',
+        tooth: '#93c5fd',
+        border: '#bfdbfe',
+        accent: '#1d4ed8',
+        title: '#ffffff',
+        sub: '#dbeafe',
+        dash: '#93c5fd',
+        label: '#1e293b',
+        val: '#0f172a',
+        plus: '#047857',
+        minus: '#be123c',
+        thpBg: '#1d4ed8',
+        thpLabel: '#dbeafe',
+        thpVal: '#ffffff',
+        holidayLabel: '#b45309',
+        headerBanner: true
+      },
+      dark: {
+        bg: '#0f172a',
+        tooth: '#334155',
+        border: '#1e293b',
+        accent: '#38bdf8',
+        title: '#f8fafc',
+        sub: '#94a3b8',
+        dash: '#334155',
+        label: '#cbd5e1',
+        val: '#f8fafc',
+        plus: '#34d399',
+        minus: '#fb7185',
+        thpBg: '#1e293b',
+        thpLabel: '#38bdf8',
+        thpVal: '#ffffff',
+        holidayLabel: '#fbbf24',
+        headerBanner: false
+      }
+    };
+
+    function generateReceiptImage() {
+      const p = calculatePeriodPayroll(viewYear, viewMonth);
+      const pal = RECEIPT_PALETTES[receiptTheme] || RECEIPT_PALETTES.classic;
+      const scale = 2;
+      const width = 380;
+      const otOnlyEntries = p.periodEntries.filter(e => e.type === 'overtime');
+      const hasCompany = Boolean(settings.companyName && settings.companyName.trim());
+
+      let baseHeight = hasCompany ? 498 : 478;
+      if (p.allowance > 0) baseHeight += 18;
+      if (p.unpaidAbsenceDays > 0) baseHeight += 18;
+
+      const entriesHeight = otOnlyEntries.length > 0 ? (32 + otOnlyEntries.length * 19) : 28;
+      const height = baseHeight + entriesHeight;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, width, height);
+
+      if (pal.headerBanner) {
+        ctx.fillStyle = pal.accent;
+        ctx.fillRect(0, 0, width, 66);
+      }
+
+      ctx.fillStyle = pal.tooth;
+      const toothW = 10;
+      for (let x = 0; x < width; x += toothW) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + toothW / 2, 6);
+        ctx.lineTo(x + toothW, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(x, height);
+        ctx.lineTo(x + toothW / 2, height - 6);
+        ctx.lineTo(x + toothW, height);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
+
+      const padX = 22;
+      let y = 30;
+
+      if (!pal.headerBanner) {
+        ctx.fillStyle = pal.accent;
+        ctx.fillRect(padX, y - 12, 36, 4);
+        y += 6;
+      }
+
+      ctx.fillStyle = pal.title;
+      ctx.font = 'bold 17px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('SLIP GAJI & LEMBUR', padX, y);
+
+      ctx.fillStyle = pal.sub;
+      ctx.font = '600 11px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('PP NO. 35/2021', width - padX, y - 1);
+
+      y += 17;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = pal.sub;
+      ctx.font = '11px "Plus Jakarta Sans", -apple-system, sans-serif';
+      const sTxt = `${p.startDate.getDate()} ${MONTH_NAMES[p.startDate.getMonth()].slice(0, 3)}`;
+      const eTxt = `${p.endDate.getDate()} ${MONTH_NAMES[p.endDate.getMonth()].slice(0, 3)} ${p.endDate.getFullYear()}`;
+      ctx.fillText(`Periode: ${MONTH_NAMES[viewMonth]} ${viewYear} (${sTxt} – ${eTxt})`, padX, y);
+
+      function drawDashedLine(posY) {
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = pal.dash;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, posY);
+        ctx.lineTo(width - padX, posY);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawKeyValue(label, value, posY, opts = {}) {
+        ctx.fillStyle = opts.labelColor || pal.label;
+        ctx.font = `${opts.bold ? 'bold' : '500'} ${opts.size || 12}px "Plus Jakarta Sans", -apple-system, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.fillText(label, padX, posY);
+
+        ctx.fillStyle = opts.valColor || pal.val;
+        ctx.font = `bold ${opts.size || 12}px "Plus Jakarta Sans", -apple-system, sans-serif`;
+        ctx.textAlign = 'right';
+        ctx.fillText(value, width - padX, posY);
+      }
+
+      y += pal.headerBanner ? 20 : 14;
+      drawDashedLine(y);
+      y += 18;
+
+      if (hasCompany) {
+        drawKeyValue('Perusahaan', settings.companyName.trim(), y, { size: 11.5 });
+        y += 18;
+      }
+      drawKeyValue('Nama Karyawan', settings.employeeName || 'Karyawan', y, { size: 11.5 });
+      y += 18;
+      drawKeyValue('Upah Sejam (/173)', formatRupiah(p.hourlyRate), y, { size: 11.5 });
+      y += 18;
+      const hariKerjaLabel = p.isFullMonth
+        ? `Penuh (${p.totalWorkDaysPeriod} hari)`
+        : `Prorata (${p.actualWorkDays}/${p.totalWorkDaysPeriod} hari)`;
+      drawKeyValue('Kehadiran Kerja', hariKerjaLabel, y, { size: 11.5 });
+
+      y += 14;
+      drawDashedLine(y);
+      y += 18;
+
+      ctx.fillStyle = pal.accent;
+      ctx.font = 'bold 10.5px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('PENDAPATAN', padX, y);
+      y += 18;
+
+      drawKeyValue('Gaji Pokok Diterima', formatRupiah(p.isFullMonth ? p.gp : (p.actualWorkDays / p.totalWorkDaysPeriod) * p.gp), y);
+      y += 18;
+
+      if (p.allowance > 0) {
+        const proratedAllow = p.isFullMonth ? p.allowance : (p.actualWorkDays / p.totalWorkDaysPeriod) * p.allowance;
+        drawKeyValue('Tunjangan Tetap', formatRupiah(proratedAllow), y);
+        y += 18;
+      }
+
+      drawKeyValue(`Upah Lembur (${p.totalOtHours}j / ${p.totalOtPoints}p)`, formatRupiah(p.totalOtPayRaw), y, { valColor: pal.plus });
+      y += 19;
+      drawKeyValue('Total Gaji Kotor (Bruto)', formatRupiah(p.grossSalaryRaw), y, { bold: true });
+
+      y += 14;
+      drawDashedLine(y);
+      y += 18;
+
+      ctx.fillStyle = pal.minus;
+      ctx.font = 'bold 10.5px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('POTONGAN', padX, y);
+      y += 18;
+
+      if (p.unpaidAbsenceDays > 0) {
+        drawKeyValue(`Izin / Alfa (${p.unpaidAbsenceDays} hr)`, `- ${formatRupiah(p.unpaidDeductRaw)}`, y, { size: 11.5, valColor: pal.minus });
+        y += 18;
+      }
+
+      if (settings.bpjsActive) {
+        drawKeyValue('BPJS Kesehatan (1%)', `- ${formatRupiah(p.bpjsKesRaw)}`, y, { size: 11.5, valColor: pal.minus });
+        y += 18;
+        drawKeyValue('BPJS Ketenagakerjaan (3%)', `- ${formatRupiah(p.bpjsTkRaw)}`, y, { size: 11.5, valColor: pal.minus });
+        y += 18;
+      } else {
+        drawKeyValue('Potongan BPJS', 'Rp 0 (Nonaktif)', y, { size: 11.5, valColor: pal.sub });
+        y += 18;
+      }
+
+      drawKeyValue('Pajak PPh 21', p.taxRaw > 0 ? `- ${formatRupiah(p.taxRaw)}` : 'Rp 0', y, {
+        size: 11.5,
+        valColor: p.taxRaw > 0 ? pal.minus : pal.sub
+      });
+
+      y += 14;
+      drawDashedLine(y);
+      y += 12;
+
+      ctx.fillStyle = pal.thpBg;
+      ctx.beginPath();
+      ctx.roundRect(padX, y, width - padX * 2, 44, 8);
+      ctx.fill();
+
+      ctx.fillStyle = pal.thpLabel;
+      ctx.font = 'bold 11px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('GAJI BERSIH (THP)', padX + 12, y + 26);
+
+      ctx.fillStyle = pal.thpVal;
+      ctx.font = '800 16px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(formatRupiah(p.netSalaryRaw), width - padX - 12, y + 27);
+
+      y += 58;
+      drawDashedLine(y);
+      y += 17;
+
+      ctx.fillStyle = pal.sub;
+      ctx.font = 'bold 10.5px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`RINCIAN LEMBUR (${otOnlyEntries.length} HARI)`, padX, y);
+      y += 16;
+
+      if (otOnlyEntries.length === 0) {
+        ctx.fillStyle = pal.sub;
+        ctx.font = 'italic 11px "Plus Jakarta Sans", -apple-system, sans-serif';
+        ctx.fillText('Tidak ada catatan lembur pada periode ini.', padX, y);
+        y += 18;
+      } else {
+        otOnlyEntries.forEach(item => {
+          const leftLabel = `${String(item.dayNum).padStart(2, '0')} ${item.monthShort} (${item.dayName.slice(0, 3)}) • ${item.hours}j [${item.points}p]`;
+          drawKeyValue(leftLabel, formatRupiah(item.payRaw), y, {
+            size: 10.8,
+            labelColor: item.isHoliday ? pal.holidayLabel : pal.label,
+            valColor: pal.val
+          });
+          y += 19;
+        });
+      }
+
+      y += 6;
+      drawDashedLine(y);
+      y += 17;
+
+      const now = new Date();
+      const stamp = `Dicetak: ${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`;
+      ctx.fillStyle = pal.sub;
+      ctx.font = '10px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(stamp, width / 2, y);
+
+      latestReceiptDataUrl = canvas.toDataURL('image/png');
+      document.getElementById('receiptImgPreview').src = latestReceiptDataUrl;
+      document.getElementById('receiptModal').classList.add('open');
+    }
+
+    document.querySelectorAll('.r-theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.r-theme-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        receiptTheme = btn.dataset.rtheme;
+        generateReceiptImage();
+      });
+    });
+
+    document.getElementById('btnGenerateSlipHero').addEventListener('click', generateReceiptImage);
+    document.getElementById('btnGenerateSlipTab').addEventListener('click', generateReceiptImage);
+
+    document.getElementById('closeReceiptModal').addEventListener('click', () => {
+      document.getElementById('receiptModal').classList.remove('open');
+    });
+
+    document.getElementById('btnDownloadReceipt').addEventListener('click', () => {
+      if (!latestReceiptDataUrl) return;
+      const safeName = (settings.employeeName || 'Karyawan').replace(/[^a-zA-Z0-9]/g, '_');
+      const filename = `Slip_Gaji_${safeName}_${MONTH_NAMES[viewMonth]}_${viewYear}.png`;
+      const a = document.createElement('a');
+      a.href = latestReceiptDataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Nota slip gaji tersimpan');
+    });
+
+    document.getElementById('btnShareReceipt').addEventListener('click', async () => {
+      if (!latestReceiptDataUrl) return;
+      const safeName = (settings.employeeName || 'Karyawan').replace(/[^a-zA-Z0-9]/g, '_');
+      const filename = `Slip_Gaji_${safeName}_${MONTH_NAMES[viewMonth]}_${viewYear}.png`;
+      try {
+        const res = await fetch(latestReceiptDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], filename, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: `Slip Gaji ${MONTH_NAMES[viewMonth]} ${viewYear}`,
+            text: `Rekap Slip Gaji & Lembur periode ${MONTH_NAMES[viewMonth]} ${viewYear}`,
+            files: [file]
+          });
+        } else {
+          document.getElementById('btnDownloadReceipt').click();
+          showToast('Browser tidak dukung share langsung, gambar diunduh');
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          document.getElementById('btnDownloadReceipt').click();
+        }
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view-panel').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function openOtModal(dateStr) {
+      selectedDateStr = dateStr;
+      const info = getDayInfo(dateStr);
+      const existingOt = overtimeData[dateStr];
+      const existingAtt = attendanceData[dateStr];
+
+      document.getElementById('otModalDateTitle').textContent =
+        `${info.dayName}, ${info.dateObj.getDate()} ${MONTH_NAMES[info.dateObj.getMonth()]} ${info.dateObj.getFullYear()}`;
+      document.getElementById('otModalHolidayName').textContent =
+        info.holidayName ? `Libur: ${info.holidayName}` : (info.observanceName ? `${info.observanceName}` : '');
+
+      const isOfficialHoliday = info.isWeekend || Boolean(apiHolidayCache[dateStr] || BUILTIN_HOLIDAYS[dateStr]);
+      const customBox = document.getElementById('customHolidayBox');
+      const toggleCustom = document.getElementById('toggleCustomHoliday');
+      const attGroup = document.getElementById('attendanceStatusGroup');
+      const attSelect = document.getElementById('inputAttendanceStatus');
+
+      if (isOfficialHoliday) {
+        customBox.style.display = 'none';
+        toggleCustom.checked = false;
+        attGroup.style.display = 'none';
+        attSelect.value = 'present';
+      } else {
+        customBox.style.display = 'flex';
+        toggleCustom.checked = Boolean(customHolidays[dateStr]);
+        attGroup.style.display = 'block';
+        attSelect.value = existingAtt ? existingAtt.status : 'present';
+      }
+
+      document.getElementById('inputOtHours').value = existingOt ? existingOt.hours : '';
+      document.getElementById('inputOtNote').value =
+        (existingOt && existingOt.note) || (existingAtt && existingAtt.note) || '';
+
+      updateOtModalPreview();
+      document.getElementById('otModal').classList.add('open');
+    }
+
+    function updateOtModalPreview() {
+      if (!selectedDateStr) return;
+      const info = getDayInfo(selectedDateStr);
+      const isCustomHol = document.getElementById('toggleCustomHoliday').checked;
+      const effectiveHoliday = info.isHoliday || isCustomHol;
+      const attStatus = document.getElementById('inputAttendanceStatus').value;
+
+      const otSection = document.getElementById('overtimeInputSection');
+      const banner = document.getElementById('otDayTypeBanner');
+      const monthlyFixed = (Number(settings.baseSalary) || 0) + (Number(settings.fixedAllowance) || 0);
+      const rate = monthlyFixed / 173;
+
+      if (attStatus !== 'present' && !effectiveHoliday) {
+        otSection.style.display = 'none';
+        banner.className = 'banner h';
+        banner.textContent = attStatus === 'unpaid_leave'
+          ? 'Tidak Masuk (Izin/Alfa): Memotong gaji pokok & tunjangan 1 hari kerja'
+          : 'Cuti Tahunan / Sakit Surat Dokter: Gaji tetap dibayar penuh';
+
+        const p = calculatePeriodPayroll(viewYear, viewMonth);
+        const dailyCut = p.totalWorkDaysPeriod > 0 ? monthlyFixed / p.totalWorkDaysPeriod : 0;
+
+        document.getElementById('previewTopLabel').innerHTML = 'Status: <strong>Absensi</strong>';
+        document.getElementById('previewFormula').textContent = attStatus === 'unpaid_leave'
+          ? `Potongan 1/${p.totalWorkDaysPeriod} hari kerja`
+          : 'Tidak ada potongan gaji';
+        document.getElementById('previewNominal').textContent = attStatus === 'unpaid_leave'
+          ? `- ${formatRupiah(dailyCut)}`
+          : 'Rp 0';
+        return;
+      }
+
+      otSection.style.display = 'block';
+      banner.className = effectiveHoliday ? 'banner h' : 'banner w';
+      banner.textContent = effectiveHoliday
+        ? 'Hari Libur / Akhir Pekan (Jam 1–8 ×2, Jam 9 ×3, Jam 10+ ×4)'
+        : 'Hari Kerja Normal (Jam ke-1 ×1.5, Jam ke-2+ ×2)';
+
+      const hrs = parseFloat(document.getElementById('inputOtHours').value) || 0;
+      const pts = calculateOvertimePoints(hrs, effectiveHoliday);
+
+      document.getElementById('previewTopLabel').innerHTML = `Pengali: <strong id="previewPoints">${pts} poin</strong>`;
+      document.getElementById('previewFormula').textContent = `${pts} × ${formatRupiah(rate)}`;
+      document.getElementById('previewNominal').textContent = formatRupiah(pts * rate);
+
+      document.querySelectorAll('.sc-btn').forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.dataset.hours) === hrs);
+      });
+    }
+
+    document.getElementById('inputAttendanceStatus').addEventListener('change', updateOtModalPreview);
+
+    document.getElementById('toggleCustomHoliday').addEventListener('change', (e) => {
+      if (!selectedDateStr) return;
+      if (e.target.checked) {
+        customHolidays[selectedDateStr] = 'Libur / Cuti Bersama PT';
+      } else {
+        delete customHolidays[selectedDateStr];
+      }
+      saveAllStorage();
+      updateOtModalPreview();
+      renderAll();
+    });
+
+    document.querySelectorAll('.sc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('inputOtHours').value = btn.dataset.hours;
+        updateOtModalPreview();
+      });
+    });
+
+    document.getElementById('inputOtHours').addEventListener('input', updateOtModalPreview);
+
+    document.getElementById('btnSaveOt').addEventListener('click', () => {
+      if (!selectedDateStr) return;
+      const attStatus = document.getElementById('inputAttendanceStatus').value;
+      const hrs = parseFloat(document.getElementById('inputOtHours').value) || 0;
+      const note = document.getElementById('inputOtNote').value.trim();
+
+      if (attStatus !== 'present') {
+        delete overtimeData[selectedDateStr];
+        attendanceData[selectedDateStr] = { status: attStatus, note };
+      } else {
+        delete attendanceData[selectedDateStr];
+        if (hrs <= 0) delete overtimeData[selectedDateStr];
+        else overtimeData[selectedDateStr] = { hours: hrs, note };
+      }
+
+      saveAllStorage();
+      document.getElementById('otModal').classList.remove('open');
+      renderAll();
+      showToast('Data tanggal diperbarui');
+    });
+
+    document.getElementById('btnDeleteOt').addEventListener('click', () => {
+      if (!selectedDateStr) return;
+      delete overtimeData[selectedDateStr];
+      delete attendanceData[selectedDateStr];
+      saveAllStorage();
+      document.getElementById('otModal').classList.remove('open');
+      renderAll();
+      showToast('Catatan tanggal direset');
+    });
+
+    document.getElementById('closeOtModal').addEventListener('click', () => {
+      document.getElementById('otModal').classList.remove('open');
+    });
+
+    document.getElementById('btnSettings').addEventListener('click', () => {
+      document.getElementById('setEmployeeName').value = settings.employeeName || '';
+      document.getElementById('setCompanyName').value = settings.companyName || '';
+      document.getElementById('setBaseSalary').value = settings.baseSalary || '';
+      document.getElementById('setAllowance').value = settings.fixedAllowance || 0;
+      document.getElementById('setStartDate').value = settings.startDate || '';
+      document.getElementById('setCutoffMode').value = settings.cutoffMode;
+      document.getElementById('setCutoffDay').value = settings.cutoffStartDay;
+      document.getElementById('setBpjsActive').checked = settings.bpjsActive;
+      document.getElementById('customCutoffGroup').style.display = settings.cutoffMode === 'custom' ? 'block' : 'none';
+      document.getElementById('settingsModal').classList.add('open');
+    });
+
+    document.getElementById('setCutoffMode').addEventListener('change', (e) => {
+      document.getElementById('customCutoffGroup').style.display = e.target.value === 'custom' ? 'block' : 'none';
+    });
+
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      const name = document.getElementById('setEmployeeName').value.trim();
+      const salary = Math.max(0, Number(document.getElementById('setBaseSalary').value) || 0);
+
+      if (!name) {
+        showToast('Nama karyawan wajib diisi');
+        return;
+      }
+
+      settings.isConfigured = true;
+      settings.employeeName = name;
+      settings.companyName = document.getElementById('setCompanyName').value.trim();
+      settings.baseSalary = salary;
+      settings.fixedAllowance = Math.max(0, Number(document.getElementById('setAllowance').value) || 0);
+      settings.startDate = document.getElementById('setStartDate').value || '';
+      settings.cutoffMode = document.getElementById('setCutoffMode').value;
+      settings.cutoffStartDay = Math.min(28, Math.max(2, Number(document.getElementById('setCutoffDay').value) || 26));
+      settings.bpjsActive = document.getElementById('setBpjsActive').checked;
+
+      saveAllStorage();
+      document.getElementById('settingsModal').classList.remove('open');
+      renderAll();
+      showToast('Pengaturan diperbarui');
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const payload = {
+        app: 'KalenderGaji',
+        exportedAt: new Date().toISOString(),
+        settings,
+        overtimeData,
+        attendanceData,
+        customHolidays
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (settings.employeeName || 'Backup').replace(/[^a-zA-Z0-9]/g, '_');
+      a.href = url;
+      a.download = `Backup_KalenderGaji_${safeName}_${toDateStr(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File backup .JSON diunduh');
+    });
+
+    document.getElementById('btnImportJsonTrigger').addEventListener('click', () => {
+      document.getElementById('inputImportJson').click();
+    });
+
+    document.getElementById('inputImportJson').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!data || !data.settings || typeof data.overtimeData !== 'object') {
+            throw new Error('Format tidak valid');
+          }
+          settings = { ...DEFAULT_SETTINGS, ...data.settings, isConfigured: true };
+          overtimeData = data.overtimeData || {};
+          attendanceData = data.attendanceData || {};
+          customHolidays = data.customHolidays || {};
+          saveAllStorage();
+          document.getElementById('settingsModal').classList.remove('open');
+          renderAll();
+          showToast('Data backup berhasil dipulihkan!');
+        } catch {
+          showToast('File backup tidak valid');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      if (!confirm('Hapus semua data profil, catatan lembur & absensi untuk mulai dari awal?')) return;
+      settings = { ...DEFAULT_SETTINGS };
+      overtimeData = {};
+      attendanceData = {};
+      customHolidays = {};
+      saveAllStorage();
+      document.getElementById('settingsModal').classList.remove('open');
+      renderAll();
+      checkFirstTimeSetup();
+    });
+
+    document.getElementById('closeSettingsModal').addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.remove('open');
+    });
+
+    document.querySelectorAll('.backdrop').forEach(b => {
+      b.addEventListener('click', (e) => {
+        if (e.target === b && b.id !== 'onboardingModal') {
+          b.classList.remove('open');
+        }
+      });
+    });
+
+    document.getElementById('btnPrevMonth').addEventListener('click', () => {
+      viewMonth--;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      renderAll();
+    });
+
+    document.getElementById('btnNextMonth').addEventListener('click', () => {
+      viewMonth++;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderAll();
+    });
+
+    document.getElementById('btnTodayJump').addEventListener('click', () => {
+      const now = new Date();
+      viewYear = now.getFullYear();
+      viewMonth = now.getMonth();
+      renderAll();
+    });
+
+    document.getElementById('btnCopySlip').addEventListener('click', () => {
+      const p = calculatePeriodPayroll(viewYear, viewMonth);
+      const text = [
+        `*REKAP GAJI & LEMBUR - ${MONTH_NAMES[viewMonth].toUpperCase()} ${viewYear}*`,
+        settings.companyName ? `Perusahaan: ${settings.companyName}` : null,
+        `Nama: ${settings.employeeName || 'Karyawan'}`,
+        `Gaji + Tunjangan (${p.actualWorkDays}/${p.totalWorkDaysPeriod} hr): ${formatRupiah(p.proratedFixedRaw)}`,
+        p.unpaidAbsenceDays > 0 ? `Potongan Izin/Alfa (${p.unpaidAbsenceDays} hr): -${formatRupiah(p.unpaidDeductRaw)}` : null,
+        `Lembur (${p.otDaysCount} hr / ${p.totalOtHours} jam / ${p.totalOtPoints} poin): ${formatRupiah(p.totalOtPayRaw)}`,
+        `Total Gaji Kotor: ${formatRupiah(p.grossSalaryRaw)}`,
+        settings.bpjsActive ? `Potongan BPJS (4%): -${formatRupiah(p.bpjsTotalRaw)}` : null,
+        `*Estimasi Gaji Bersih: ${formatRupiah(p.netSalaryRaw)}*`
+      ].filter(Boolean).join('\n');
+
+      navigator.clipboard?.writeText(text).then(() => showToast('Rekap teks disalin'));
+    });
+
+    if (localStorage.getItem(STORAGE_KEY_THEME) === 'dark') document.body.classList.add('dark');
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEY_THEME, document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    // Daftarkan Service Worker untuk dukungan Offline & Install Aplikasi (PWA)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    renderAll();
+    checkFirstTimeSetup();
+  </script>
+</body>
+</html>
