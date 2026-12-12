@@ -25,7 +25,7 @@
       --text-secondary: #334155;
       --text-muted: #64748b;
       --border: #e2e8f0;
-      --border-subtle: rgba(226, 232, 240, 0.7);
+      --border-subtle: rgba(226, 232, 240, 0.75);
       --primary: #0284c7;
       --primary-hover: #0369a1;
       --primary-light: #e0f2fe;
@@ -117,7 +117,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
     }
 
     .month-switcher {
@@ -134,7 +134,7 @@
     }
 
     .nav-btn {
-      width: 34px;
+      width: 32px;
       height: 34px;
       border: none;
       background: var(--surface-2);
@@ -152,7 +152,7 @@
 
     .month-info {
       text-align: center;
-      padding: 0 6px;
+      padding: 0 4px;
       min-width: 0;
     }
 
@@ -160,11 +160,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .month-title {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -174,9 +174,9 @@
       background: var(--primary-light);
       color: var(--primary);
       border: none;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       cursor: pointer;
       display: none;
@@ -186,7 +186,7 @@
     .today-jump.visible { display: inline-block; }
 
     .period-sub {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       color: var(--text-muted);
       font-weight: 500;
       margin-top: 1px;
@@ -194,14 +194,14 @@
 
     .action-group {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .icon-btn {
-      width: 42px;
+      width: 39px;
       height: 42px;
-      border-radius: 14px;
+      border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-secondary);
@@ -213,6 +213,12 @@
     }
 
     .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .icon-btn.active-privacy {
+      background: var(--primary-light);
       border-color: var(--primary);
       color: var(--primary);
     }
@@ -315,7 +321,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 13px;
+      margin-bottom: 12px;
       position: relative;
       z-index: 1;
     }
@@ -325,13 +331,40 @@
       color: rgba(224, 242, 254, 0.85);
       font-weight: 500;
       margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-thp-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .hero-thp {
-      font-size: 1.56rem;
+      font-size: 1.54rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
+    }
+
+    .hero-eye-inline {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e0f2fe;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .hero-eye-inline:hover {
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .hero-right {
@@ -339,6 +372,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn-slip-hero {
@@ -365,6 +399,94 @@
       color: rgba(224, 242, 254, 0.88);
       font-weight: 500;
       text-align: right;
+    }
+
+    /* Target Gaji Progress Bar inside Hero */
+    .target-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 13px;
+      padding: 9px 11px;
+      margin-bottom: 11px;
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .target-box:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .target-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .target-title {
+      font-weight: 700;
+      color: #e0f2fe;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .target-edit-tag {
+      font-size: 0.59rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .target-pct {
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .target-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(15, 23, 42, 0.35);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .target-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .target-fill.reached {
+      background: linear-gradient(90deg, #34d399, #a7f3d0);
+    }
+
+    .target-hint {
+      font-size: 0.65rem;
+      color: rgba(224, 242, 254, 0.92);
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .target-hint strong {
+      color: #fde68a;
+      font-weight: 800;
+    }
+
+    .target-hint.done strong {
+      color: #6ee7b7;
     }
 
     .hero-stats {
@@ -804,28 +926,141 @@
       font-size: 0.62rem;
     }
 
-    /* Slip & Rincian Tab */
-    .card-header-title {
-      font-size: 0.82rem;
+    /* UPDATED MODERN PAYSLIP CARD */
+    .payslip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .payslip-header {
+      background: var(--surface-2);
+      border-bottom: 1px dashed var(--border);
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .payslip-title-wrap {
+      min-width: 0;
+    }
+
+    .payslip-eyebrow {
+      font-size: 0.62rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .payslip-emp {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .payslip-meta {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .payslip-badge-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .status-chip {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+      font-size: 0.61rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .payslip-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--surface);
+    }
+
+    .pkpi-box {
+      padding: 9px 10px;
+      text-align: center;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .pkpi-box:last-child { border-right: none; }
+
+    .pkpi-lbl {
+      font-size: 0.61rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .pkpi-val {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .payslip-body {
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slip-sec-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 7px;
+      margin-bottom: 6px;
+    }
+
+    .slip-sec-head.earn {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .slip-sec-head.deduct {
+      background: var(--danger-bg);
+      color: var(--danger);
     }
 
     .slip-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 0;
+      padding: 6px 2px;
       border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       gap: 10px;
     }
 
-    .slip-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .slip-row:first-child { padding-top: 0; }
+    .slip-row:last-child { border-bottom: none; }
 
     .slip-title {
       font-weight: 600;
@@ -834,7 +1069,7 @@
 
     .slip-sub {
       display: block;
-      font-size: 0.67rem;
+      font-size: 0.65rem;
       color: var(--text-muted);
       margin-top: 1px;
     }
@@ -842,7 +1077,101 @@
     .slip-val {
       font-weight: 800;
       white-space: nowrap;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+    }
+
+    .slip-subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .payslip-thp-footer {
+      background: var(--primary-soft);
+      border-top: 1.5px dashed var(--primary);
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .thp-foot-lbl {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .thp-foot-sub {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .thp-foot-val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    /* Target Calculator Card in Slip Tab */
+    .target-sim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .target-sim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .target-sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sim-stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+
+    .sim-stat-k {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .sim-stat-v {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .sim-stat-sub {
+      font-size: 0.62rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     /* Trend Mini Chart */
@@ -1377,6 +1706,9 @@
         </button>
       </div>
       <div class="action-group">
+        <button class="icon-btn" id="btnPrivacy" title="Sembunyikan / Tampilkan Nominal" aria-label="Sembunyikan Nominal">
+          <svg id="iconPrivacyEye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
         <button class="icon-btn" id="btnTheme" title="Ganti Tema Terang/Gelap" aria-label="Ganti Tema">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
@@ -1399,9 +1731,14 @@
       </div>
 
       <div class="hero-top">
-        <div>
+        <div style="min-width:0;">
           <div class="hero-label">Estimasi Gaji Bersih (Take-Home Pay)</div>
-          <div class="hero-thp" id="valNetSalary">Rp 0</div>
+          <div class="hero-thp-row">
+            <div class="hero-thp" id="valNetSalary">Rp 0</div>
+            <button type="button" class="hero-eye-inline" id="btnHeroPrivacy" title="Sembunyikan/Tampilkan Nominal">
+              <svg id="iconHeroEye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
         </div>
         <div class="hero-right">
           <button class="btn-slip-hero" id="btnGenerateSlipHero">
@@ -1409,6 +1746,23 @@
             Buat Slip
           </button>
           <div class="rate-sub" id="subWorkDays">Rp 0/j • 0 hr</div>
+        </div>
+      </div>
+
+      <!-- Target Gaji Progress Widget -->
+      <div class="target-box" id="heroTargetBox" title="Ketuk untuk atur Target Gaji">
+        <div class="target-top">
+          <span class="target-title">
+            <span id="heroTargetLabel">Target Gaji: Belum diatur</span>
+            <span class="target-edit-tag">Atur</span>
+          </span>
+          <span class="target-pct" id="heroTargetPct">0%</span>
+        </div>
+        <div class="target-track">
+          <div class="target-fill" id="heroTargetFill" style="width: 0%;"></div>
+        </div>
+        <div class="target-hint" id="heroTargetHint">
+          <span>Ketuk kotak ini untuk pasang target gaji bersih bulan ini</span>
         </div>
       </div>
 
@@ -1436,7 +1790,7 @@
       </button>
       <button class="tab-btn" data-tab="slipView">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Slip & Tren (<span id="tabOtCount">0</span>)
+        Slip & Target (<span id="tabOtCount">0</span>)
       </button>
     </div>
 
@@ -1485,54 +1839,128 @@
       </div>
     </div>
 
-    <!-- TAB 2: SLIP GAJI & TREN -->
+    <!-- TAB 2: SLIP GAJI & TARGET -->
     <div class="view-panel" id="slipView">
-      <div class="card">
-        <div class="card-header-title">
-          <span>Rincian Komponen Gaji</span>
-          <span class="pp-badge">Estimasi</span>
-        </div>
-        <div class="slip-row">
-          <div>
-            <span class="slip-title">1. Gaji Pokok & Tunjangan Tetap</span>
-            <span class="slip-sub" id="descBaseSalary">Gaji Pokok Penuh (100%)</span>
+      <!-- Modern Digital Payslip Card -->
+      <div class="payslip-card">
+        <div class="payslip-header">
+          <div class="payslip-title-wrap">
+            <div class="payslip-eyebrow">Slip Gaji Digital</div>
+            <div class="payslip-emp" id="slipEmpName">Karyawan</div>
+            <div class="payslip-meta" id="slipPeriodMeta">Periode Desember 2026</div>
           </div>
-          <span class="slip-val" id="valBaseSalary">Rp 0</span>
-        </div>
-        <div class="slip-row" id="rowUnpaidDeduct" style="display:none;">
-          <div>
-            <span class="slip-title">Potongan Izin / Alfa</span>
-            <span class="slip-sub" id="descUnpaidDeduct">0 hari tidak masuk</span>
+          <div class="payslip-badge-col">
+            <span class="status-chip">Estimasi</span>
+            <span class="pp-badge">PP 35/2021</span>
           </div>
-          <span class="slip-val" style="color:var(--danger)" id="valUnpaidDeduct">- Rp 0</span>
         </div>
-        <div class="slip-row">
-          <div>
-            <span class="slip-title">2. Total Uang Lembur</span>
-            <span class="slip-sub" id="descOtStats">0 hari • 0 jam • 0 poin</span>
+
+        <div class="payslip-kpi-strip">
+          <div class="pkpi-box">
+            <div class="pkpi-lbl">Upah / Jam</div>
+            <div class="pkpi-val" id="slipHourlyVal">Rp 0</div>
           </div>
-          <span class="slip-val" style="color:var(--success)" id="valOtPay">+ Rp 0</span>
+          <div class="pkpi-box">
+            <div class="pkpi-lbl">Hari Kerja</div>
+            <div class="pkpi-val" id="slipWorkDaysVal">0 hr</div>
+          </div>
+          <div class="pkpi-box">
+            <div class="pkpi-lbl">Total Lembur</div>
+            <div class="pkpi-val" id="slipOtSummaryVal">0j (0p)</div>
+          </div>
         </div>
-        <div class="slip-row">
+
+        <div class="payslip-body">
+          <!-- Section Penerimaan -->
           <div>
-            <span class="slip-title">3. Total Gaji Kotor (Bruto)</span>
-            <span class="slip-sub">Pendapatan sebelum potongan BPJS/Pajak</span>
+            <div class="slip-sec-head earn">
+              <span>A. Penerimaan (Pendapatan)</span>
+              <span>+</span>
+            </div>
+            <div class="slip-row">
+              <div>
+                <span class="slip-title">Gaji Pokok & Tunjangan Tetap</span>
+                <span class="slip-sub" id="descBaseSalary">Gaji Pokok Penuh (100%)</span>
+              </div>
+              <span class="slip-val" id="valBaseSalary">Rp 0</span>
+            </div>
+            <div class="slip-row">
+              <div>
+                <span class="slip-title">Upah Lembur</span>
+                <span class="slip-sub" id="descOtStats">0 hari • 0 jam • 0 poin</span>
+              </div>
+              <span class="slip-val" style="color:var(--success)" id="valOtPay">+ Rp 0</span>
+            </div>
+            <div class="slip-subtotal-row">
+              <span>Total Penghasilan Bruto</span>
+              <span style="color:var(--primary); font-weight:800;" id="valGrossSalary">Rp 0</span>
+            </div>
           </div>
-          <span class="slip-val" style="color:var(--primary)" id="valGrossSalary">Rp 0</span>
+
+          <!-- Section Potongan -->
+          <div>
+            <div class="slip-sec-head deduct">
+              <span>B. Potongan</span>
+              <span>-</span>
+            </div>
+            <div class="slip-row" id="rowUnpaidDeduct" style="display:none;">
+              <div>
+                <span class="slip-title">Potongan Izin / Alfa</span>
+                <span class="slip-sub" id="descUnpaidDeduct">0 hari tidak masuk</span>
+              </div>
+              <span class="slip-val" style="color:var(--danger)" id="valUnpaidDeduct">- Rp 0</span>
+            </div>
+            <div class="slip-row" id="rowBpjs">
+              <div>
+                <span class="slip-title">Iuran BPJS Karyawan (4%)</span>
+                <span class="slip-sub" id="descBpjs">Kes 1% + TK 3%</span>
+              </div>
+              <span class="slip-val" style="color:var(--danger)" id="valBpjs">- Rp 0</span>
+            </div>
+            <div class="slip-row">
+              <div>
+                <span class="slip-title">Pajak PPh 21</span>
+                <span class="slip-sub" id="descTax">Rp 0 jika Bruto &lt; Rp 5.400.000</span>
+              </div>
+              <span class="slip-val" id="valTax">Rp 0</span>
+            </div>
+            <div class="slip-subtotal-row">
+              <span>Total Potongan</span>
+              <span style="color:var(--danger); font-weight:800;" id="valTotalDeduct">- Rp 0</span>
+            </div>
+          </div>
         </div>
-        <div class="slip-row" id="rowBpjs">
+
+        <div class="payslip-thp-footer">
           <div>
-            <span class="slip-title">4. Potongan BPJS (4%)</span>
-            <span class="slip-sub" id="descBpjs">Kes 1% + JHT 2% + JP 1%</span>
+            <div class="thp-foot-lbl">Take-Home Pay (Gaji Bersih)</div>
+            <div class="thp-foot-sub">Total ditransfer ke rekening</div>
           </div>
-          <span class="slip-val" style="color:var(--danger)" id="valBpjs">- Rp 0</span>
+          <div class="thp-foot-val" id="slipThpFooterVal">Rp 0</div>
         </div>
-        <div class="slip-row">
+      </div>
+
+      <!-- Simulasi Target Gaji & Kekurangan Jam Lembur -->
+      <div class="target-sim-card">
+        <div class="target-sim-head">
           <div>
-            <span class="slip-title">5. Pajak PPh 21</span>
-            <span class="slip-sub" id="descTax">Rp 0 jika Bruto &lt; Rp 5.400.000</span>
+            <div class="section-lbl">Target Gaji & Kebutuhan Lembur</div>
+            <div style="font-size:0.67rem; color:var(--text-muted);" id="simTargetSubtitle">Atur target gaji bersih untuk hitung kekurangan jam</div>
           </div>
-          <span class="slip-val" id="valTax">Rp 0</span>
+          <button type="button" class="btn-mini primary" id="btnOpenTargetModal">Atur Target</button>
+        </div>
+
+        <div class="target-sim-grid">
+          <div class="sim-stat-box">
+            <div class="sim-stat-k">Kekurangan Nominal</div>
+            <div class="sim-stat-v" id="simShortfallNominal">Rp 0</div>
+            <div class="sim-stat-sub" id="simTargetNominalSub">Target: Rp 0</div>
+          </div>
+          <div class="sim-stat-box">
+            <div class="sim-stat-k">Estimasi Kurang Lembur</div>
+            <div class="sim-stat-v" id="simNeededHours">0 jam</div>
+            <div class="sim-stat-sub" id="simNeededDetail">Hari kerja / libur</div>
+          </div>
         </div>
       </div>
 
@@ -1545,6 +1973,7 @@
         <div class="trend-wrap" id="trendChartWrap"></div>
       </div>
 
+      <!-- Riwayat Lembur & Absen -->
       <div class="card">
         <div class="log-head">
           <span class="section-lbl" id="logSectionTitle">Riwayat Lembur & Absen</span>
@@ -1563,7 +1992,7 @@
     <div class="onboarding-box">
       <div class="welcome-badge">SELAMAT DATANG</div>
       <div class="welcome-title">Atur Profil Kerja & Gaji</div>
-      <div class="welcome-sub">Lengkapi data dasar di bawah ini agar KalenderGaji otomatis menghitung gaji, prorata, dan upah lembur (PP No. 35/2021).</div>
+      <div class="welcome-sub">Lengkapi data dasar di bawah ini agar KalenderGaji otomatis menghitung gaji, target lembur, dan slip (PP No. 35/2021).</div>
 
       <div class="field-row-2">
         <div>
@@ -1589,16 +2018,21 @@
 
       <div class="field-row-2">
         <div>
+          <label for="obTargetSalary">Target Gaji Bersih (Rp)</label>
+          <input type="number" id="obTargetSalary" class="input" min="0" step="50000" placeholder="Opsional (Misal: 6000000)" />
+        </div>
+        <div>
           <label for="obStartDate">Tanggal Mulai Kerja</label>
           <input type="date" id="obStartDate" class="input" />
         </div>
-        <div>
-          <label for="obCutoffMode">Periode Cut-Off</label>
-          <select id="obCutoffMode" class="select">
-            <option value="month_end">Tgl 1 – Akhir Bulan</option>
-            <option value="custom">Custom Cut-Off</option>
-          </select>
-        </div>
+      </div>
+
+      <div class="field">
+        <label for="obCutoffMode">Periode Cut-Off</label>
+        <select id="obCutoffMode" class="select">
+          <option value="month_end">Tgl 1 – Akhir Bulan</option>
+          <option value="custom">Custom Cut-Off</option>
+        </select>
       </div>
 
       <div class="field" id="obCustomCutoffGroup" style="display:none;">
@@ -1618,6 +2052,30 @@
       </div>
 
       <button type="button" class="btn btn-ok btn-full" id="btnFinishOnboarding">Mulai Gunakan KalenderGaji</button>
+    </div>
+  </div>
+
+  <!-- MODAL QUICK ATUR TARGET GAJI -->
+  <div class="backdrop center" id="targetModal">
+    <div class="onboarding-box" style="max-width: 390px;">
+      <div class="sheet-head">
+        <div class="sheet-title">Target Gaji Bersih (THP)</div>
+        <button class="close-btn" id="closeTargetModal">✕</button>
+      </div>
+      <div class="welcome-sub" style="margin-bottom:10px;">Masukkan nominal gaji bersih yang ingin kamu capai bulan ini untuk melihat sisa jam lembur yang dibutuhkan.</div>
+      <div class="field">
+        <label for="quickTargetInput">Nominal Target Gaji Bersih (Rp)</label>
+        <input type="number" id="quickTargetInput" class="input" min="0" step="50000" placeholder="Contoh: 6500000" />
+      </div>
+      <div class="shortcuts" style="grid-template-columns: repeat(3, 1fr); margin-bottom:12px;">
+        <button type="button" class="sc-btn target-preset" data-add="500000">+500rb</button>
+        <button type="button" class="sc-btn target-preset" data-add="1000000">+1 Juta</button>
+        <button type="button" class="sc-btn target-preset" data-add="1500000">+1,5 Juta</button>
+      </div>
+      <div class="btn-grid">
+        <button type="button" class="btn btn-del" id="btnClearTarget">Nonaktifkan</button>
+        <button type="button" class="btn btn-ok" id="btnSaveQuickTarget">Simpan Target</button>
+      </div>
     </div>
   </div>
 
@@ -1746,16 +2204,21 @@
 
       <div class="field-row-2">
         <div>
+          <label for="setTargetSalary">Target Gaji Bersih (Rp)</label>
+          <input type="number" id="setTargetSalary" class="input" min="0" step="50000" placeholder="0 = Nonaktif" />
+        </div>
+        <div>
           <label for="setStartDate">Tanggal Mulai Kerja</label>
           <input type="date" id="setStartDate" class="input" />
         </div>
-        <div>
-          <label for="setCutoffMode">Periode Cut-Off</label>
-          <select id="setCutoffMode" class="select">
-            <option value="month_end">Tgl 1 – Akhir Bulan</option>
-            <option value="custom">Custom Cut-Off</option>
-          </select>
-        </div>
+      </div>
+
+      <div class="field">
+        <label for="setCutoffMode">Periode Cut-Off</label>
+        <select id="setCutoffMode" class="select">
+          <option value="month_end">Tgl 1 – Akhir Bulan</option>
+          <option value="custom">Custom Cut-Off</option>
+        </select>
       </div>
 
       <div class="field" id="customCutoffGroup" style="display:none;">
@@ -1800,6 +2263,7 @@
     const STORAGE_KEY_CUSTOM_HOLIDAYS = 'public_payroll_custom_holidays_v1';
     const STORAGE_KEY_HOLIDAY_CACHE = 'public_payroll_holiday_cache_v1';
     const STORAGE_KEY_THEME = 'public_payroll_theme_v1';
+    const STORAGE_KEY_PRIVACY = 'public_payroll_privacy_v1';
 
     const DEFAULT_SETTINGS = {
       isConfigured: false,
@@ -1807,6 +2271,7 @@
       companyName: '',
       baseSalary: 0,
       fixedAllowance: 0,
+      targetNetSalary: 0,
       startDate: '',
       cutoffMode: 'month_end',
       cutoffStartDay: 26,
@@ -1873,6 +2338,7 @@
 
     let receiptTheme = 'classic';
     let latestReceiptDataUrl = null;
+    let hideAmounts = localStorage.getItem(STORAGE_KEY_PRIVACY) === 'true';
 
     function loadJSON(key, fallback, mergeObj = false) {
       try {
@@ -1892,12 +2358,41 @@
       localStorage.setItem(STORAGE_KEY_CUSTOM_HOLIDAYS, JSON.stringify(customHolidays));
     }
 
+    function updatePrivacyIcons() {
+      const topBtn = document.getElementById('btnPrivacy');
+      const topSvg = document.getElementById('iconPrivacyEye');
+      const heroSvg = document.getElementById('iconHeroEye');
+
+      topBtn.classList.toggle('active-privacy', hideAmounts);
+
+      const eyeOpenPath = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+      const eyeOffPath = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+
+      topSvg.innerHTML = hideAmounts ? eyeOffPath : eyeOpenPath;
+      heroSvg.innerHTML = hideAmounts ? eyeOffPath : eyeOpenPath;
+    }
+
+    function togglePrivacyMode() {
+      hideAmounts = !hideAmounts;
+      localStorage.setItem(STORAGE_KEY_PRIVACY, String(hideAmounts));
+      updatePrivacyIcons();
+      renderAll();
+      if (selectedDateStr && document.getElementById('otModal').classList.contains('open')) {
+        updateOtModalPreview();
+      }
+      showToast(hideAmounts ? 'Nominal disembunyikan' : 'Nominal ditampilkan');
+    }
+
+    document.getElementById('btnPrivacy').addEventListener('click', togglePrivacyMode);
+    document.getElementById('btnHeroPrivacy').addEventListener('click', togglePrivacyMode);
+
     function checkFirstTimeSetup() {
       if (!settings.isConfigured) {
         document.getElementById('obName').value = settings.employeeName || '';
         document.getElementById('obCompany').value = settings.companyName || '';
         document.getElementById('obSalary').value = settings.baseSalary > 0 ? settings.baseSalary : '';
         document.getElementById('obAllowance').value = settings.fixedAllowance > 0 ? settings.fixedAllowance : '';
+        document.getElementById('obTargetSalary').value = settings.targetNetSalary > 0 ? settings.targetNetSalary : '';
         document.getElementById('obStartDate').value = settings.startDate || '';
         document.getElementById('obCutoffMode').value = settings.cutoffMode || 'month_end';
         document.getElementById('obCutoffDay').value = settings.cutoffStartDay || 26;
@@ -1933,6 +2428,7 @@
       settings.companyName = document.getElementById('obCompany').value.trim();
       settings.baseSalary = salary;
       settings.fixedAllowance = Math.max(0, Number(document.getElementById('obAllowance').value) || 0);
+      settings.targetNetSalary = Math.max(0, Number(document.getElementById('obTargetSalary').value) || 0);
       settings.startDate = document.getElementById('obStartDate').value || '';
       settings.cutoffMode = document.getElementById('obCutoffMode').value;
       settings.cutoffStartDay = Math.min(28, Math.max(2, Number(document.getElementById('obCutoffDay').value) || 26));
@@ -1942,6 +2438,44 @@
       document.getElementById('onboardingModal').classList.remove('open');
       renderAll();
       showToast(`Profil ${name} siap digunakan!`);
+    });
+
+    /* Quick Target Modal Handlers */
+    function openTargetModal() {
+      document.getElementById('quickTargetInput').value = settings.targetNetSalary > 0 ? settings.targetNetSalary : '';
+      document.getElementById('targetModal').classList.add('open');
+    }
+
+    document.getElementById('heroTargetBox').addEventListener('click', openTargetModal);
+    document.getElementById('btnOpenTargetModal').addEventListener('click', openTargetModal);
+    document.getElementById('closeTargetModal').addEventListener('click', () => {
+      document.getElementById('targetModal').classList.remove('open');
+    });
+
+    document.querySelectorAll('.target-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = calculatePeriodPayroll(viewYear, viewMonth);
+        const addVal = Number(btn.dataset.add) || 0;
+        const baseRef = p.netBaseFixedRaw > 0 ? Math.round(p.netBaseFixedRaw - p.bpjsTotalRaw) : (Number(settings.baseSalary) || 0);
+        document.getElementById('quickTargetInput').value = Math.max(0, baseRef + addVal);
+      });
+    });
+
+    document.getElementById('btnSaveQuickTarget').addEventListener('click', () => {
+      const val = Math.max(0, Number(document.getElementById('quickTargetInput').value) || 0);
+      settings.targetNetSalary = val;
+      saveAllStorage();
+      document.getElementById('targetModal').classList.remove('open');
+      renderAll();
+      showToast(val > 0 ? 'Target gaji disimpan' : 'Target gaji dinonaktifkan');
+    });
+
+    document.getElementById('btnClearTarget').addEventListener('click', () => {
+      settings.targetNetSalary = 0;
+      saveAllStorage();
+      document.getElementById('targetModal').classList.remove('open');
+      renderAll();
+      showToast('Target gaji dinonaktifkan');
     });
 
     async function syncHolidaysForYear(year) {
@@ -2000,18 +2534,27 @@
       return new Date(y, m - 1, d);
     }
 
+    /* Pure Formatters (for Receipt PNG & Copy Text) */
     function formatRupiah(num) {
       return 'Rp ' + Math.round(num).toLocaleString('id-ID');
     }
 
-    function formatCompactRp(num) {
+    /* Privacy-aware Display Formatters */
+    function displayRp(num) {
+      if (hideAmounts) return 'Rp ••••••';
+      return formatRupiah(num);
+    }
+
+    function displayCompactRp(num) {
+      if (hideAmounts) return 'Rp ••••';
       const r = Math.round(num);
       if (r >= 1000000) return 'Rp ' + (r / 1000000).toFixed(2).replace('.', ',') + 'jt';
       if (r >= 1000) return 'Rp ' + Math.round(r / 1000) + 'rb';
       return 'Rp ' + r;
     }
 
-    function formatShortBadge(num) {
+    function displayShortBadge(num) {
+      if (hideAmounts) return '••';
       const r = Math.round(num);
       if (r >= 1000) return (r / 1000).toFixed(1).replace('.0', '').replace('.', ',') + 'k';
       return `${r}`;
@@ -2059,6 +2602,56 @@
       const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
       const weekNo = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
       return `${date.getUTCFullYear()}-W${weekNo}`;
+    }
+
+    function calculateTargetShortfall(p) {
+      const target = Number(settings.targetNetSalary) || 0;
+      if (target <= 0) {
+        return { active: false };
+      }
+      const pct = Math.min(100, Math.max(0, Math.round((p.netSalaryRaw / target) * 100)));
+      const shortfallNet = Math.max(0, target - p.netSalaryRaw);
+
+      if (shortfallNet <= 0 || p.hourlyRate <= 0) {
+        return {
+          active: true,
+          reached: shortfallNet <= 0,
+          target,
+          pct: shortfallNet <= 0 ? 100 : pct,
+          shortfallNet: 0,
+          workdayHours: 0,
+          holidayHours: 0
+        };
+      }
+
+      // Perhitungkan dampak PPh21 5% jika melewati batas Bruto 5.400.000
+      let grossNeeded = shortfallNet;
+      if (p.grossSalaryRaw >= 5400000) {
+        grossNeeded = shortfallNet / 0.95;
+      } else if (p.grossSalaryRaw + shortfallNet > 5400000) {
+        const taxFreeSpace = 5400000 - p.grossSalaryRaw;
+        grossNeeded = taxFreeSpace + (shortfallNet - taxFreeSpace) / 0.95;
+      }
+
+      const pointsNeeded = grossNeeded / p.hourlyRate;
+      // Estimasi jam lembur hari kerja (jam ke-1 = 1.5p, jam ke-2+ = 2p)
+      const rawWorkdayHrs = pointsNeeded <= 1.5
+        ? (pointsNeeded / 1.5)
+        : 1 + ((pointsNeeded - 1.5) / 2);
+      // Estimasi jam lembur hari libur (2p per jam)
+      const rawHolidayHrs = pointsNeeded / 2;
+
+      const roundHalf = (val) => Math.ceil(val * 2) / 2;
+
+      return {
+        active: true,
+        reached: false,
+        target,
+        pct,
+        shortfallNet,
+        workdayHours: roundHalf(rawWorkdayHrs),
+        holidayHours: roundHalf(rawHolidayHrs)
+      };
     }
 
     function calculatePeriodPayroll(year, month) {
@@ -2141,7 +2734,6 @@
 
       const maxWeeklyHours = Object.values(weeklyHoursMap).reduce((m, v) => Math.max(m, v), 0);
 
-      // Bulan terlewat tetap menghitung saldo penuh 100%, prorata hanya berlaku di bulan masuk kerja
       const isJoinMonthProrated = actualWorkDays > 0 && actualWorkDays < totalWorkDaysPeriod;
       const isFullMonth = !isJoinMonthProrated;
       const proratedFixedRaw = isJoinMonthProrated
@@ -2159,6 +2751,7 @@
       const bpjsTkRaw = settings.bpjsActive ? monthlyFixed * 0.03 : 0;
       const bpjsTotalRaw = bpjsKesRaw + bpjsTkRaw;
       const taxRaw = grossSalaryRaw >= 5400000 ? (grossSalaryRaw - 5400000) * 0.05 : 0;
+      const totalAllDeductRaw = unpaidDeductRaw + bpjsTotalRaw + taxRaw;
       const netSalaryRaw = Math.max(0, grossSalaryRaw - bpjsTotalRaw - taxRaw);
 
       return {
@@ -2166,7 +2759,7 @@
         totalWorkDaysPeriod, actualWorkDays, isFullMonth,
         unpaidAbsenceDays, unpaidDeductRaw, proratedFixedRaw, netBaseFixedRaw,
         otDaysCount, totalOtHours, totalOtPoints, totalOtPayRaw, maxWeeklyHours,
-        grossSalaryRaw, bpjsKesRaw, bpjsTkRaw, bpjsTotalRaw, taxRaw, netSalaryRaw,
+        grossSalaryRaw, bpjsKesRaw, bpjsTkRaw, bpjsTotalRaw, taxRaw, totalAllDeductRaw, netSalaryRaw,
         periodEntries
       };
     }
@@ -2174,6 +2767,7 @@
     function renderAll() {
       syncHolidaysForYear(viewYear);
       const p = calculatePeriodPayroll(viewYear, viewMonth);
+      const tInfo = calculateTargetShortfall(p);
 
       document.getElementById('currentMonthLabel').textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
       const todayNow = new Date();
@@ -2191,50 +2785,117 @@
       wkPill.textContent = `Maks Minggu: ${p.maxWeeklyHours}j / 18j`;
       wkPill.classList.toggle('over-cap', p.maxWeeklyHours > 18);
 
-      document.getElementById('valNetSalary').textContent = formatRupiah(p.netSalaryRaw);
-      const workTxt = p.isFullMonth ? `${p.totalWorkDaysPeriod} hr kerja` : `Prorata ${p.actualWorkDays}/${p.totalWorkDaysPeriod} hr`;
-      document.getElementById('subWorkDays').textContent = `${formatRupiah(p.hourlyRate)}/j • ${workTxt}`;
+      document.getElementById('valNetSalary').textContent = displayRp(p.netSalaryRaw);
+      const workTxt = p.isFullMonth ? `${p.totalWorkDaysPeriod} hr` : `${p.actualWorkDays}/${p.totalWorkDaysPeriod} hr`;
+      document.getElementById('subWorkDays').textContent = `${displayCompactRp(p.hourlyRate)}/j • ${workTxt}`;
+
+      /* Render Hero Target Progress */
+      const targetLbl = document.getElementById('heroTargetLabel');
+      const targetPct = document.getElementById('heroTargetPct');
+      const targetFill = document.getElementById('heroTargetFill');
+      const targetHint = document.getElementById('heroTargetHint');
+
+      if (!tInfo.active) {
+        targetLbl.textContent = 'Target Gaji: Belum diatur';
+        targetPct.textContent = '—';
+        targetFill.style.width = '0%';
+        targetFill.classList.remove('reached');
+        targetHint.classList.remove('done');
+        targetHint.innerHTML = '<span>Ketuk untuk pasang target & hitung sisa jam lembur</span>';
+      } else {
+        targetLbl.textContent = `Target: ${displayCompactRp(tInfo.target)}`;
+        targetPct.textContent = `${tInfo.pct}%`;
+        targetFill.style.width = `${tInfo.pct}%`;
+        if (tInfo.reached) {
+          targetFill.classList.add('reached');
+          targetHint.classList.add('done');
+          targetHint.innerHTML = '<span><strong>Target tercapai!</strong> Estimasi gaji sudah memenuhi target</span>';
+        } else {
+          targetFill.classList.remove('reached');
+          targetHint.classList.remove('done');
+          targetHint.innerHTML = `<span>Kurang <strong>${displayCompactRp(tInfo.shortfallNet)}</strong></span><span>± <strong>${tInfo.workdayHours}j</strong> kerja / <strong>${tInfo.holidayHours}j</strong> libur</span>`;
+        }
+      }
 
       document.getElementById('heroBaseLabel').textContent = p.allowance > 0 ? 'Gaji + Tunj.' : 'Gaji Pokok';
-      document.getElementById('heroBase').textContent = formatCompactRp(p.netBaseFixedRaw);
+      document.getElementById('heroBase').textContent = displayCompactRp(p.netBaseFixedRaw);
       document.getElementById('heroOtLabel').textContent = `Lembur (${p.totalOtHours}j)`;
-      document.getElementById('heroOt').textContent = `+${formatCompactRp(p.totalOtPayRaw)}`;
+      document.getElementById('heroOt').textContent = `+${displayCompactRp(p.totalOtPayRaw)}`;
 
-      const totalAllDeduct = p.bpjsTotalRaw + p.taxRaw;
+      const heroDeductSum = p.bpjsTotalRaw + p.taxRaw;
       document.getElementById('heroDeductLabel').textContent = p.taxRaw > 0 ? 'BPJS + PPh21' : 'Pot. BPJS';
-      document.getElementById('heroBpjs').textContent = totalAllDeduct > 0 ? `-${formatCompactRp(totalAllDeduct)}` : 'Rp 0';
+      document.getElementById('heroBpjs').textContent = heroDeductSum > 0 ? `-${displayCompactRp(heroDeductSum)}` : displayRp(0);
       document.getElementById('tabOtCount').textContent = p.periodEntries.length;
 
-      document.getElementById('valBaseSalary').textContent = formatRupiah(p.proratedFixedRaw);
+      /* Render Modern Payslip Card in Tab 2 */
+      document.getElementById('slipEmpName').textContent = `${settings.employeeName || 'Karyawan'}${compSuffix}`;
+      document.getElementById('slipPeriodMeta').textContent = `Periode ${MONTH_NAMES[viewMonth]} ${viewYear} (${sTxt} – ${eTxt})`;
+      document.getElementById('slipHourlyVal').textContent = displayRp(p.hourlyRate);
+      document.getElementById('slipWorkDaysVal').textContent = p.isFullMonth
+        ? `${p.totalWorkDaysPeriod} hr`
+        : `${p.actualWorkDays}/${p.totalWorkDaysPeriod} hr`;
+      document.getElementById('slipOtSummaryVal').textContent = `${p.totalOtHours}j (${p.totalOtPoints}p)`;
+
+      document.getElementById('valBaseSalary').textContent = displayRp(p.proratedFixedRaw);
       const baseNote = p.isFullMonth
-        ? (p.allowance > 0 ? `GP ${formatRupiah(p.gp)} + Tunj ${formatRupiah(p.allowance)}` : 'Gaji Pokok Penuh (100%)')
+        ? (p.allowance > 0 ? `GP ${displayRp(p.gp)} + Tunj ${displayRp(p.allowance)}` : 'Gaji Pokok Penuh (100%)')
         : `Prorata ${p.actualWorkDays}/${p.totalWorkDaysPeriod} hari kerja`;
       document.getElementById('descBaseSalary').textContent = baseNote;
+
+      document.getElementById('descOtStats').textContent = `${p.otDaysCount} hari • ${p.totalOtHours} jam • ${p.totalOtPoints} poin`;
+      document.getElementById('valOtPay').textContent = `+ ${displayRp(p.totalOtPayRaw)}`;
+      document.getElementById('valGrossSalary').textContent = displayRp(p.proratedFixedRaw + p.totalOtPayRaw);
 
       const rowUnpaid = document.getElementById('rowUnpaidDeduct');
       if (p.unpaidAbsenceDays > 0) {
         rowUnpaid.style.display = 'flex';
         document.getElementById('descUnpaidDeduct').textContent = `${p.unpaidAbsenceDays} hari izin/alfa (${p.unpaidAbsenceDays}/${p.totalWorkDaysPeriod})`;
-        document.getElementById('valUnpaidDeduct').textContent = `- ${formatRupiah(p.unpaidDeductRaw)}`;
+        document.getElementById('valUnpaidDeduct').textContent = `- ${displayRp(p.unpaidDeductRaw)}`;
       } else {
         rowUnpaid.style.display = 'none';
       }
 
-      document.getElementById('descOtStats').textContent = `${p.otDaysCount} hari • ${p.totalOtHours} jam • ${p.totalOtPoints} poin`;
-      document.getElementById('valOtPay').textContent = `+ ${formatRupiah(p.totalOtPayRaw)}`;
-      document.getElementById('valGrossSalary').textContent = formatRupiah(p.grossSalaryRaw);
-
       const rowBpjs = document.getElementById('rowBpjs');
       rowBpjs.style.opacity = settings.bpjsActive ? '1' : '0.45';
       document.getElementById('descBpjs').textContent = settings.bpjsActive
-        ? `Kes ${formatRupiah(p.bpjsKesRaw)} + TK ${formatRupiah(p.bpjsTkRaw)}`
+        ? `Kes ${displayRp(p.bpjsKesRaw)} + TK ${displayRp(p.bpjsTkRaw)}`
         : 'Potongan BPJS nonaktif';
-      document.getElementById('valBpjs').textContent = settings.bpjsActive ? `- ${formatRupiah(p.bpjsTotalRaw)}` : 'Rp 0';
+      document.getElementById('valBpjs').textContent = settings.bpjsActive ? `- ${displayRp(p.bpjsTotalRaw)}` : displayRp(0);
 
-      document.getElementById('valTax').textContent = p.taxRaw > 0 ? `- ${formatRupiah(p.taxRaw)}` : 'Rp 0';
+      document.getElementById('valTax').textContent = p.taxRaw > 0 ? `- ${displayRp(p.taxRaw)}` : displayRp(0);
       document.getElementById('descTax').textContent = p.grossSalaryRaw < 5400000
         ? 'Rp 0 (Bruto < Rp 5.400.000)'
         : 'Estimasi PPh 21 (Bruto ≥ Rp 5.400.000)';
+
+      document.getElementById('valTotalDeduct').textContent = p.totalAllDeductRaw > 0
+        ? `- ${displayRp(p.totalAllDeductRaw)}`
+        : displayRp(0);
+      document.getElementById('slipThpFooterVal').textContent = displayRp(p.netSalaryRaw);
+
+      /* Render Target Simulator Card in Tab 2 */
+      if (!tInfo.active) {
+        document.getElementById('simTargetSubtitle').textContent = 'Belum ada target gaji aktif bulan ini';
+        document.getElementById('simShortfallNominal').textContent = '—';
+        document.getElementById('simTargetNominalSub').textContent = 'Ketuk "Atur Target"';
+        document.getElementById('simNeededHours').textContent = '—';
+        document.getElementById('simNeededDetail').textContent = 'Otomatis hitung jam lembur';
+      } else if (tInfo.reached) {
+        document.getElementById('simTargetSubtitle').textContent = `Target ${displayRp(tInfo.target)} sudah tercapai!`;
+        document.getElementById('simShortfallNominal').textContent = displayRp(0);
+        document.getElementById('simShortfallNominal').style.color = 'var(--success)';
+        document.getElementById('simTargetNominalSub').textContent = `Target: ${displayRp(tInfo.target)}`;
+        document.getElementById('simNeededHours').textContent = '0 jam';
+        document.getElementById('simNeededHours').style.color = 'var(--success)';
+        document.getElementById('simNeededDetail').textContent = 'Target terpenuhi';
+      } else {
+        document.getElementById('simTargetSubtitle').textContent = `Progress ${tInfo.pct}% menuju ${displayRp(tInfo.target)}`;
+        document.getElementById('simShortfallNominal').textContent = displayRp(tInfo.shortfallNet);
+        document.getElementById('simShortfallNominal').style.color = 'var(--warning)';
+        document.getElementById('simTargetNominalSub').textContent = `Target: ${displayRp(tInfo.target)}`;
+        document.getElementById('simNeededHours').textContent = `± ${tInfo.workdayHours} jam`;
+        document.getElementById('simNeededHours').style.color = 'var(--primary)';
+        document.getElementById('simNeededDetail').textContent = `Hari kerja (atau ${tInfo.holidayHours}j libur)`;
+      }
 
       renderCalendarGrid(p);
       renderTrendChart();
@@ -2307,7 +2968,7 @@
           const pay = calculateOvertimePoints(hrs, info.isHoliday) * p.hourlyRate;
           const badge = document.createElement('div');
           badge.className = 'ot-pill';
-          badge.textContent = `+${hrs}j·${formatShortBadge(pay)}`;
+          badge.textContent = `+${hrs}j·${displayShortBadge(pay)}`;
           cell.appendChild(badge);
         }
 
@@ -2424,8 +3085,9 @@
         const otPct = Math.round((d.ot / maxVal) * 100);
         const col = document.createElement('div');
         col.className = `trend-col ${d.isCurrent ? 'active' : ''}`;
+        const valText = hideAmounts ? '•••' : displayCompactRp(d.net).replace('Rp ', '');
         col.innerHTML = `
-          <span class="trend-val">${formatCompactRp(d.net).replace('Rp ', '')}</span>
+          <span class="trend-val">${valText}</span>
           <div class="trend-bar-bg">
             <div class="trend-bar-ot" style="height:${otPct}%"></div>
             <div class="trend-bar-base" style="height:${basePct}%"></div>
@@ -2476,7 +3138,7 @@
                 ${item.hours} jam (${item.points} poin)${item.note ? ' • ' + item.note : ''}
               </div>
             </div>
-            <div style="font-weight:800; color:var(--primary);">${formatRupiah(item.payRaw)}</div>
+            <div style="font-weight:800; color:var(--primary);">${displayRp(item.payRaw)}</div>
           `;
         }
 
@@ -2904,8 +3566,8 @@
           ? `Potongan 1/${p.totalWorkDaysPeriod} hari kerja`
           : 'Tidak ada potongan gaji';
         document.getElementById('previewNominal').textContent = attStatus === 'unpaid_leave'
-          ? `- ${formatRupiah(dailyCut)}`
-          : 'Rp 0';
+          ? `- ${displayRp(dailyCut)}`
+          : displayRp(0);
         return;
       }
 
@@ -2919,8 +3581,8 @@
       const pts = calculateOvertimePoints(hrs, effectiveHoliday);
 
       document.getElementById('previewTopLabel').innerHTML = `Pengali: <strong id="previewPoints">${pts} poin</strong>`;
-      document.getElementById('previewFormula').textContent = `${pts} × ${formatRupiah(rate)}`;
-      document.getElementById('previewNominal').textContent = formatRupiah(pts * rate);
+      document.getElementById('previewFormula').textContent = `${pts} × ${displayRp(rate)}`;
+      document.getElementById('previewNominal').textContent = displayRp(pts * rate);
 
       document.querySelectorAll('.sc-btn').forEach(btn => {
         btn.classList.toggle('active', parseFloat(btn.dataset.hours) === hrs);
@@ -2941,7 +3603,7 @@
       renderAll();
     });
 
-    document.querySelectorAll('.sc-btn').forEach(btn => {
+    document.querySelectorAll('.sc-btn[data-hours]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.getElementById('inputOtHours').value = btn.dataset.hours;
         updateOtModalPreview();
@@ -2990,6 +3652,7 @@
       document.getElementById('setCompanyName').value = settings.companyName || '';
       document.getElementById('setBaseSalary').value = settings.baseSalary || '';
       document.getElementById('setAllowance').value = settings.fixedAllowance || 0;
+      document.getElementById('setTargetSalary').value = settings.targetNetSalary || 0;
       document.getElementById('setStartDate').value = settings.startDate || '';
       document.getElementById('setCutoffMode').value = settings.cutoffMode;
       document.getElementById('setCutoffDay').value = settings.cutoffStartDay;
@@ -3016,6 +3679,7 @@
       settings.companyName = document.getElementById('setCompanyName').value.trim();
       settings.baseSalary = salary;
       settings.fixedAllowance = Math.max(0, Number(document.getElementById('setAllowance').value) || 0);
+      settings.targetNetSalary = Math.max(0, Number(document.getElementById('setTargetSalary').value) || 0);
       settings.startDate = document.getElementById('setStartDate').value || '';
       settings.cutoffMode = document.getElementById('setCutoffMode').value;
       settings.cutoffStartDay = Math.min(28, Math.max(2, Number(document.getElementById('setCutoffDay').value) || 26));
@@ -3153,13 +3817,13 @@
       el._t = setTimeout(() => el.classList.remove('show'), 2000);
     }
 
-    // Daftarkan Service Worker untuk dukungan Offline & Install Aplikasi (PWA)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
+    updatePrivacyIcons();
     renderAll();
     checkFirstTimeSetup();
   </script>
